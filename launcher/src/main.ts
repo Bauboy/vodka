@@ -275,6 +275,20 @@ function translateUiText(value: string): string {
   if (value === 'Release is missing SHA256SUMS.txt — cannot verify update integrity') return 'Le fichier SHA256SUMS.txt est absent de la version publiée : intégrité de la mise à jour impossible à vérifier'
   if (value === 'Refusing download from an unknown host') return 'Téléchargement refusé depuis un hôte inconnu'
   if (value === 'Refusing checksums from an unknown host') return 'Sommes de contrôle refusées depuis un hôte inconnu'
+  if ((match = value.match(/^Could not check for updates\. GitHub: (.+)\. git\.gtahub\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${translateUiText(match[1])}. Miroir git.gtahub.st : ${translateUiText(match[2])}`
+  if ((match = value.match(/^Reading the (.+) release response$/))) return `Lecture de la réponse de publication de ${match[1]}`
+  if ((match = value.match(/^Parsing the (.+) release metadata$/))) return `Analyse des métadonnées de publication de ${match[1]}`
+  if ((match = value.match(/^SHA256SUMS\.txt did not contain a SHA-256 entry for (.+)$/))) return `SHA256SUMS.txt ne contient aucune empreinte SHA-256 pour ${match[1]}`
+  if ((match = value.match(/^Creating folder (.+)$/))) return `Création du dossier ${match[1]}`
+  if ((match = value.match(/^Creating temp file in (.+)$/))) return `Création d’un fichier temporaire dans ${match[1]}`
+  if ((match = value.match(/^Writing (.+)$/))) return `Écriture de ${match[1]}`
+  if ((match = value.match(/^Staging (.+)$/))) return `Préparation de ${match[1]}`
+  if ((match = value.match(/^Replacing (.+)$/))) return `Remplacement de ${match[1]}`
+  if ((match = value.match(/^Extracting (.+)$/))) return `Extraction de ${match[1]}`
+  if ((match = value.match(/^Relaunching (.+)$/))) return `Redémarrage de ${match[1]}`
+  if ((match = value.match(/^Installing updated (.+)$/))) return `Installation de la mise à jour de ${match[1]}`
+  if ((match = value.match(/^Downloading (.+)$/))) return `Téléchargement de ${match[1]}`
+  if ((match = value.match(/^Opening (.+)$/))) return `Ouverture de ${match[1]}`
 
   if ((match = value.match(/^Custom and small \(up to ([\d.,]+) GB; commit limit ~([\d.,]+) GB\)\. The game and shader compiler can crash with os error 1455 \/ 0xC0000409 when commit runs out\.$/))) {
     return `Personnalisé et insuffisant (jusqu’à ${match[1]} Go ; limite de mémoire engagée d’environ ${match[2]} Go). Le jeu et le compilateur de shaders peuvent planter lorsque cette limite est atteinte (erreurs 1455 / 0xC0000409).`
