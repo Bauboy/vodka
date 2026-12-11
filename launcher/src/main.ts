@@ -384,7 +384,7 @@ function translateUiText(value: string): string {
     }
     return labels[match[1]]
   }
-  if ((match = value.match(/^(Play|Prepare Shaders|NVIDIA Shader Profile) ended with exit code (-?\\d+) \\((0x[0-9a-f]+)\\)$/i))) {
+  if ((match = value.match(/^(Play|Prepare Shaders|NVIDIA Shader Profile) ended with exit code (-?\d+) \((0x[0-9a-f]+)\)$/i))) {
     const labels: Record<string, string> = {
       Play: 'Le jeu',
       'Prepare Shaders': 'La préparation des shaders',
