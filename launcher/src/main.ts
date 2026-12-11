@@ -212,8 +212,8 @@ function translateUiText(value: string): string {
   if ((match = value.match(/^System managed, but only ([\d.,]+) GB free on ([A-Z]:) — Windows needs ~20 GB free to grow the pagefile or the game can crash with os error 1455\.$/))) return `Géré par le système, mais il ne reste que ${match[1]} Go sur ${match[2]} : Windows a besoin d’environ 20 Go libres pour agrandir le fichier d’échange, sinon le jeu risque de planter (erreur 1455).`
   if ((match = value.match(/^Version (\d+)\.(\d+)\.$/))) return `Version ${match[1]}.${match[2]}.`
   if ((match = value.match(/^(.+) Older than (\d+)\.(\d+): update for DLSS 4 \/ Frame Generation and fewer driver resets\.$/))) return `${match[1]} Version antérieure à ${match[2]}.${match[3]} : mettez à jour pour profiter de DLSS 4 et de la génération d’images, et réduire les réinitialisations du pilote.`
-  if ((match = value.match(/^Matches the recommendation for ([\d.,]+) GB: (.+)\.$/))) return `Conforme à la recommandation pour ${match[1]} Go : ${match[2]}.`
-  if ((match = value.match(/^Recommended for ([\d.,]+) GB: (.+)\.$/))) return `Recommandé pour ${match[1]} Go : ${match[2]}.`
+  if ((match = value.match(/^Matches the recommendation for ([\d.,]+) GB: (.+)\.$/))) return `Conforme à la recommandation pour ${match[1]} Go : ${translateUiText(match[2])}.`
+  if ((match = value.match(/^Recommended for ([\d.,]+) GB: (.+)\.$/))) return `Recommandé pour ${match[1]} Go : ${translateUiText(match[2])}.`
   if ((match = value.match(/^Missing: (.+)\. Re-copy your game dump\.$/))) return `Fichiers manquants : ${match[1]}. Recopiez votre copie du jeu.`
   if ((match = value.match(/^Clean \((\d+) VODKA shader files, no foreign shader packs\)\.$/))) return `Propre (${match[1]} fichiers de shaders VODKA, aucun pack externe).`
   if ((match = value.match(/^(.+) running: its overlay can crash Frame Generation or cost frames\. Close it if you have problems\.$/))) return `${match[1]} est en cours d’exécution : sa surcouche peut faire planter la génération d’images ou réduire les performances. Fermez-la en cas de problème.`
