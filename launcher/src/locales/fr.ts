@@ -1000,4 +1000,6 @@ export const fr: Readonly<Record<string, string>> = {
   'to look at': 'à vérifier',
   // Accessibilité et derniers libellés de l’interface
   'VODKA by skuza': 'VODKA par skuza',
+  // Environnements et vérifications du PC
+  'XeSS Super Resolution and Frame Generation + XeLL (2× on NVIDIA/AMD, 2×–4× on Intel Arc).': 'Super résolution XeSS et génération d’images + XeLL (×2 sur NVIDIA/AMD, ×2 à ×4 sur Intel Arc).',
 }
