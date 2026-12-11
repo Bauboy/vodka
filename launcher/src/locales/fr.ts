@@ -762,7 +762,7 @@ export const fr: Readonly<Record<string, string>> = {
   'Small object cull size': 'Taille minimale d’affichage des petits objets',
   'Soft shadows': 'Ombres douces',
   'Soft shadows.': 'Ombres douces.',
-  'Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures\' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9).': 'Charge les textures avec un ou deux niveaux de détail en moins que demandé par le jeu, quelle que soit la distance. Chaque niveau réduit d’environ trois quarts la mémoire utilisée par les textures proches. Utile lorsque la mémoire vidéo est saturée (ligne VRAM du panneau, F9).',,
+  'Streamed textures one or two levels coarser than the title asks for, at every distance: each level down takes about three quarters off the nearest textures\' memory on the card. For a card whose memory fills (the VRAM row of the panel, F9).': 'Charge les textures avec un ou deux niveaux de détail en moins que demandé par le jeu, quelle que soit la distance. Chaque niveau réduit d’environ trois quarts la mémoire utilisée par les textures proches. Utile lorsque la mémoire vidéo est saturée (ligne VRAM du panneau, F9).',
   'Strength of the motion blur, a factor on its length (the title\'s default is 1).': 'Intensité du flou de mouvement, un facteur sur sa longueur (défaut du jeu : 1).',
   'Subsurface scattering': 'Lumière traversant légèrement les matières',
   'Sun screen-space shadows': 'Ombres du soleil calculées à partir de l’image affichée',
