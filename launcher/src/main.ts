@@ -423,6 +423,8 @@ function translateUiText(value: string): string {
   if (value.startsWith('Verifying ')) return `Vérification de ${value.slice(10)}`
   if (value.startsWith('Downloading ')) return `Téléchargement de ${value.slice(12)}`
   if (value.startsWith('Installing ')) return `Installation de ${value.slice(11)}`
+  if (value.startsWith('Copying ')) return `Copie de ${value.slice(8)}`
+  if (value.startsWith('Backing up ')) return `Sauvegarde de ${value.slice(11)}`
   return value
 }
 
