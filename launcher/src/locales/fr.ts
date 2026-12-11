@@ -967,4 +967,11 @@ export const fr: Readonly<Record<string, string>> = {
   'How far objects and grass are drawn. Below 100% cuts CPU draw calls in the city; changes apply live.': 'Définit la distance d’affichage des objets et de l’herbe. Une valeur inférieure à 100 % réduit les appels de rendu du processeur en ville ; les changements sont appliqués immédiatement.',
   'How many pedestrians spawn. Lower cuts CPU AI and draw load; changes apply live.': 'Définit le nombre de piétons présents. Une valeur plus faible réduit la charge de l’IA et du rendu sur le processeur ; les changements sont appliqués immédiatement.',
   'How many road and parked vehicles spawn. Lower cuts CPU simulation and draw load; changes apply live.': 'Définit le nombre de véhicules en circulation et en stationnement. Une valeur plus faible réduit la charge de simulation et de rendu sur le processeur ; les changements sont appliqués immédiatement.',
+
+  // Libellés de navigation et états dynamiques
+  'Play': 'Jouer',
+  'Settings': 'Paramètres',
+  'Runtimes': 'Environnements',
+  'Console': 'Console',
+  'Translate and cache the game\'s shaders ahead of play': 'Traduire et mettre en cache les shaders du jeu avant de jouer',
 }
