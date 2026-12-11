@@ -1,4 +1,5 @@
 import type { Language } from '../types'
+import { fr } from './fr'
 
 // Supplemental Simplified Chinese entries for v0.5.5 controls (on top of @megumiss's zh-CN.ts)
 export const zhCNExtra: Record<string, string> = {
@@ -32,6 +33,7 @@ export const zhCNExtra: Record<string, string> = {
 }
 
 export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
+  fr,
   'zh-TW': {
     Play: '啟動遊戲',
     'PC Setup': '電腦設定',

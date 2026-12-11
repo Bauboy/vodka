@@ -39,6 +39,7 @@ export const fr: Readonly<Record<string, string>> = {
   'Post-Processing & Screen Effects': 'Post-traitement et effets',
   'World & Performance': 'Monde et performances',
   'Default ({0} · {1})': 'Par défaut ({0} · {1})',
+  'Output display resolution. 16:10 sizes (2560×1600, 1920×1200, ...) turn on the bundled any-resolution patches (VI-Ultrawide) automatically; uw-options.ini is not used with them.': 'Résolution d’affichage de sortie. Les formats 16:10 (2560×1600, 1920×1200, ...) activent automatiquement les correctifs de résolution fournis (VI-Ultrawide) ; uw-options.ini n’est pas utilisé avec ces formats.',
   Resolution: 'Résolution',
   Upscaler: 'Mise à l’échelle',
   'Frame generation': 'Génération d’images',
