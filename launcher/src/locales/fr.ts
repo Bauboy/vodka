@@ -990,4 +990,10 @@ export const fr: Readonly<Record<string, string>> = {
   'Native DLSS Frame Gen (RTX 20/30/40/50):': 'Génération d’images DLSS native (RTX 20/30/40/50) :',
   'Install the {0} runtime to use this setting.': 'Installez l’environnement d’exécution {0} pour utiliser ce paramètre.',
   'Applies NVIDIA driver profile tweaks via vodka nvprofile (may ask for admin rights).': 'Applique des ajustements au profil du pilote NVIDIA via la commande vodka nvprofile (des droits administrateur peuvent être demandés).',
+  // Libellés et messages complémentaires
+  'Resolution': 'Résolution',
+  'Upscaler': 'Mise à l’échelle',
+  'Auto': 'Automatique',
+  'Built-in': 'Intégré',
+  'Built-in MFG-Unlocker v1.7.3 unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.': 'Le MFG-Unlocker v1.7.3 intégré déverrouille la génération d’images DLSS NVIDIA Streamline (×2 à ×4) et Reflex, avec une qualité d’image bien supérieure à celle de la génération d’images FSR.',
 }
