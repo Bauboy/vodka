@@ -248,7 +248,6 @@ export const fr: Readonly<Record<string, string>> = {
   'Open PC Setup': 'Ouvrir la configuration PC',
   'Open {0}': 'Ouvrir {0}',
   'Optional': 'Facultatif',
-  'Auto': 'Automatique',
   'Out of VRAM / memory ({0})': 'VRAM / mémoire insuffisante ({0})',
   'Overrides & Entitlements': 'Remplacements et droits',
   'PC <b>Setup</b>': '<b>Configuration PC</b>',
