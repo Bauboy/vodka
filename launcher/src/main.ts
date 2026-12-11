@@ -207,6 +207,14 @@ function esc(value: unknown): string {
 function translateUiText(value: string): string {
   const direct = t(value)
   if (direct !== value || getLanguage() !== 'fr') return direct
+  if (value.includes('\n')) {
+    return value.split('\n').map(line => {
+      const separator = line.indexOf(': ')
+      return separator > 0
+        ? `${translateUiText(line.slice(0, separator))}: ${translateUiText(line.slice(separator + 2))}`
+        : translateUiText(line)
+    }).join('\n')
+  }
   let match: RegExpMatchArray | null
   if ((match = value.match(/^Custom, up to ([\d.,]+) GB\.$/))) return `Personnalisé, jusqu’à ${match[1]} Go.`
   if ((match = value.match(/^System managed, but only ([\d.,]+) GB free on ([A-Z]:) — Windows needs ~20 GB free to grow the pagefile or the game can crash with os error 1455\.$/))) return `Géré par le système, mais il ne reste que ${match[1]} Go sur ${match[2]} : Windows a besoin d’environ 20 Go libres pour agrandir le fichier d’échange, sinon le jeu risque de planter (erreur 1455).`
