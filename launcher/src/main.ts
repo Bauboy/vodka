@@ -218,6 +218,20 @@ function translateUiText(value: string): string {
   let match: RegExpMatchArray | null
   if ((match = value.match(/^Reading process output: (.+)$/s))) return `Lecture de la sortie du processus : ${match[1]}`
   if (value === 'An operation is already running') return 'Une opération est déjà en cours'
+  if (value === 'The LARP executable needs a parent directory') return 'L’exécutable VODKA doit se trouver dans un dossier'
+  if (value === 'Stopping vodka.exe') return 'Arrêt de vodka.exe'
+  if (value === 'Starting vodka.exe') return 'Démarrage de vodka.exe'
+  if (value === 'Unknown link') return 'Lien inconnu'
+  if (value === 'The Windows folder could not be located') return 'Impossible de localiser le dossier Windows'
+  if (value === 'Opening the link in your browser') return 'Ouverture du lien dans votre navigateur'
+  if (value === 'Creating the logs folder') return 'Création du dossier des journaux'
+  if (value === 'Opening the logs folder') return 'Ouverture du dossier des journaux'
+  if (value === 'Destination has no parent directory') return 'Le dossier de destination ne possède pas de dossier parent'
+  if ((match = value.match(/^Unknown setting (.+)$/))) return `Paramètre inconnu : ${match[1]}`
+  if ((match = value.match(/^(.+) is a launch setting$/))) return `${match[1]} est un paramètre appliqué au lancement`
+  if (value === 'Sprint mode must be click, hold, tap, or holda') return 'Le mode de sprint doit être clic, maintenir, appuyer ou maintenir alternatif'
+  if (value === 'Prompts must be auto, keys, xbox, or playstation') return 'Les indications doivent être réglées sur automatique, clavier, Xbox ou PlayStation'
+  if (value === 'Vehicle auto-center must be auto, off, or on') return 'Le recentrage automatique du véhicule doit être réglé sur automatique, désactivé ou activé'
   if (value === 'Choose a console') return 'Sélectionnez une console'
   if (value === 'Choose a supported resolution') return 'Sélectionnez une résolution prise en charge'
   if (value === 'Choose a supported DLSS preset') return 'Sélectionnez un préréglage DLSS pris en charge'
