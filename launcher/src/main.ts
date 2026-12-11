@@ -960,7 +960,7 @@ function updateChrome(): void {
  * ============================================================================ */
 
 function formatChoiceLabel(value: string): string {
-  if (TITLE_CASE[value]) return TITLE_CASE[value]
+  if (TITLE_CASE[value]) return t(TITLE_CASE[value])
   if (/^\d+x\d+$/.test(value)) return value.replace('x', '×')
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
