@@ -718,7 +718,7 @@ function updatePaletteTrigger(): void {
   const resolved = resolveEffectiveTokens(config.theme)
   const nameEl = el('palette-trigger-name')
   const swatchesEl = el('palette-trigger-swatches')
-  if (nameEl) nameEl.textContent = custom ? `${preset.name} (Custom)` : preset.name
+  if (nameEl) nameEl.textContent = custom ? `${t(preset.name)} (${t('Custom')})` : t(preset.name)
   if (swatchesEl) {
     swatchesEl.innerHTML = [resolved.bg, resolved.surface, resolved.accent]
       .map(c => `<span class="swatch-dot" style="background:${c}"></span>`)
@@ -1821,13 +1821,13 @@ function renderAppearanceSection(): string {
   const resolved = resolveEffectiveTokens(config.theme)
   const chips = PALETTE_PRESETS.map(p => {
     const pressed = p.id === active && !custom
-    return `<button type="button" class="theme-chip" data-preset="${p.id}" aria-pressed="${pressed}" title="${esc(p.tagline)}">
+    return `<button type="button" class="theme-chip" data-preset="${p.id}" aria-pressed="${pressed}" title="${esc(t(p.tagline))}">
       <span class="theme-chip-dots" aria-hidden="true">
         <span style="background:${p.tokens.bg}"></span>
         <span style="background:${p.tokens.surface}"></span>
         <span style="background:${p.tokens.accent}"></span>
       </span>
-      <span>${esc(p.name)}</span>
+      <span>${esc(t(p.name))}</span>
     </button>`
   }).join('')
 
@@ -2715,8 +2715,8 @@ function drawPaletteDrawer(): void {
             <span style="background:${preset.tokens.accent}"></span>
           </span>
           <span>
-            <span class="preset-name">${esc(preset.name)}</span><br>
-            <span class="preset-tagline">${esc(preset.tagline)}</span>
+            <span class="preset-name">${esc(t(preset.name))}</span><br>
+            <span class="preset-tagline">${esc(t(preset.tagline))}</span>
           </span>
         </span>
         <span class="preset-check">${icons.check}</span>
@@ -2728,10 +2728,10 @@ function drawPaletteDrawer(): void {
     const val = resolved[key]
     return `
       <div class="swatch-field">
-        <span class="swatch-field-label">${esc(meta.label)}</span>
+        <span class="swatch-field-label">${esc(t(meta.label))}</span>
         <div class="swatch-input-row">
-          <input type="color" class="swatch-picker" data-swatch-picker="${key}" value="${val}" aria-label="${esc(meta.label)} color picker">
-          <input type="text" class="swatch-hex" data-swatch-hex="${key}" value="${val}" maxlength="7" spellcheck="false" aria-label="${esc(meta.label)} hex">
+          <input type="color" class="swatch-picker" data-swatch-picker="${key}" value="${val}" aria-label="${esc(t(meta.label))} color picker">
+          <input type="text" class="swatch-hex" data-swatch-hex="${key}" value="${val}" maxlength="7" spellcheck="false" aria-label="${esc(t(meta.label))} hex">
         </div>
       </div>`
   }).join('')
@@ -2740,9 +2740,9 @@ function drawPaletteDrawer(): void {
     const val = resolved[meta.key]
     return `
       <div class="token-row">
-        <span class="token-row-label" title="--${meta.key}">${esc(meta.label)}</span>
-        <input type="color" class="swatch-picker" data-swatch-picker="${meta.key}" value="${val}" aria-label="${esc(meta.label)} picker">
-        <input type="text" class="swatch-hex" data-swatch-hex="${meta.key}" value="${val}" maxlength="7" spellcheck="false" aria-label="${esc(meta.label)} hex">
+        <span class="token-row-label" title="--${meta.key}">${esc(t(meta.label))}</span>
+        <input type="color" class="swatch-picker" data-swatch-picker="${meta.key}" value="${val}" aria-label="${esc(t(meta.label))} picker">
+        <input type="text" class="swatch-hex" data-swatch-hex="${meta.key}" value="${val}" maxlength="7" spellcheck="false" aria-label="${esc(t(meta.label))} hex">
       </div>`
   }).join('')
 
