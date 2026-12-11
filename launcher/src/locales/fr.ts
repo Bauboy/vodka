@@ -353,6 +353,8 @@ export const fr: Readonly<Record<string, string>> = {
   'Ultra': 'Ultra',
   'Ultra Perf': 'Ultra performance',
   'Ultra Quality': 'Ultra Qualité',
+  'Ultra Quality (Experimental)': 'Ultra Qualité (expérimental)',
+  'Native / DLAA (Experimental)': 'Natif / DLAA (expérimental)',
   'unknown date': 'date inconnue',
   'Unlock Native DLSS Frame Generation': 'Débloquer la génération d’images DLSS native',
   'Untested Title Graphics': 'Graphismes du jeu non testé',
