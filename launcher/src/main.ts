@@ -245,6 +245,22 @@ function translateUiText(value: string): string {
     return `${match[1]} fichier(s) supplémentaire(s) non reconnu(s) dans shader-replace. Nettoyez ce dossier pour ne conserver que les shaders fournis avec VODKA.`
   }
 
+  if (value.startsWith('Missing shader-replace folder next to vodka.exe.')) {
+    return "Dossier shader-replace manquant à côté de vodka.exe. Extrayez l’archive complète vodka-win64.zip (avec shader-replace) dans un même dossier."
+  }
+  if (value === 'The shader-replace folder has no VODKA shader files. Re-extract shader-replace from vodka-win64.zip.') {
+    return "Le dossier shader-replace ne contient aucun fichier de shaders VODKA. Extrayez à nouveau shader-replace depuis vodka-win64.zip."
+  }
+  if (value === 'shader-replace is already clean.') {
+    return "Le dossier shader-replace est déjà propre."
+  }
+  if ((match = value.match(/^Removed (\\d+) foreign file\\(s\\) from shader-replace\\. Run Prepare Shaders once if needed\\.$/))) {
+    return `${match[1]} fichier(s) externe(s) supprimé(s) de shader-replace. Lancez Préparer les shaders une fois si nécessaire.`
+  }
+  if ((match = value.match(/^Removing foreign shader file (.+)$/))) {
+    return `Suppression du fichier de shaders externe : ${match[1]}`
+  }
+
   if (value.startsWith('Starting ')) return `Démarrage de ${value.slice(9)}`
   if (value.startsWith('Verifying ')) return `Vérification de ${value.slice(10)}`
   if (value.startsWith('Downloading ')) return `Téléchargement de ${value.slice(12)}`
@@ -3535,7 +3551,7 @@ function renderSetup(): string {
             <span class="card-title">${esc(t('PC Setup'))}</span>
             <span class="readiness-pill">
               <span class="dot ${problems.length ? 'warn' : setupChecks.length ? 'ok' : 'hollow'}"></span>
-              <span>${setupLoading ? 'Checking…' : problems.length ? t('{0} to look at', problems.length) : setupChecks.length ? t('All good') : t('Not checked')}</span>
+              <span>${setupLoading ? t('Checking…') : problems.length ? t('{0} to look at', problems.length) : setupChecks.length ? t('All good') : t('Not checked')}</span>
             </span>
           </div>
           <div class="runtimes-dir"><span class="runtimes-dir-text">${needsAdmin ? t('Some fixes ask for administrator approval once. ') : ''}${esc(t('Nothing changes until you press a button.'))}</span></div>
