@@ -510,7 +510,7 @@ function updateSyncPill(): void {
     pill.innerHTML = `<span class="dot live"></span><span>${esc(t('Saving…'))}</span>`
   } else if (saveFlashText) {
     pill.classList.remove('is-busy')
-    pill.innerHTML = `<span class="dot ok"></span><span>${esc(saveFlashText)}</span>`
+    pill.innerHTML = `<span class="dot ok"></span><span>${esc(translateUiText(saveFlashText))}</span>`
   } else {
     pill.classList.remove('is-busy')
     pill.innerHTML = `<span class="dot ok"></span><span>${esc(t('Auto-saved'))}</span>`
@@ -2459,7 +2459,7 @@ function renderRuntimes(): string {
                 <div class="runtime-title-line">
                   <span class="dot ${dotCls}" id="rt-dot-${esc(pkg.id)}"></span>
                   <h2 class="runtime-title">${esc(t(pkg.title))}</h2>
-                  ${highlight ? `<span class="runtime-tag">${esc(highlight)}</span>` : ''}
+                  ${highlight ? `<span class="runtime-tag">${esc(translateUiText(highlight))}</span>` : ''}
                   <span class="runtime-folder-tag">${esc(folderDisp)}</span>
                 </div>
                 <p class="runtime-detail">${esc(t(pkg.detail))}</p>
