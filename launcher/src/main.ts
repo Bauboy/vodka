@@ -232,8 +232,8 @@ function translateUiText(value: string): string {
   if (value === 'Installing verified files') return 'Installation des fichiers vérifiés'
   if ((match = value.match(/^Verifying (.+)$/))) return `Vérification de ${match[1]}`
   if ((match = value.match(/^Downloading (.+)$/))) return `Téléchargement de ${match[1]}`
-  if ((match = value.match(/^Could not check for updates\\. GitHub: (.+)\\. git\\.gtahub\\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${match[1]}. Miroir git.gtahub.st : ${match[2]}`
-  if ((match = value.match(/^(.+?) returned HTTP (\\d{3})$/))) return `${match[1]} a renvoyé le code HTTP ${match[2]}`
+  if ((match = value.match(/^Could not check for updates\. GitHub: (.+)\. git\.gtahub\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${match[1]}. Miroir git.gtahub.st : ${match[2]}`
+  if ((match = value.match(/^(.+?) returned HTTP (\d{3})$/))) return `${match[1]} a renvoyé le code HTTP ${match[2]}`
   if ((match = value.match(/^(.+?) exceeds the (download size|file size) limit$/))) return `${match[1]} dépasse la limite de taille autorisée`
   if ((match = value.match(/^SHA-256 mismatch for (.+): expected ([a-f0-9]+), got ([a-f0-9]+)$/i))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond pas : attendue ${match[2]}, obtenue ${match[3]}`
   if (value === 'Unknown runtime package') return 'Environnement inconnu'
