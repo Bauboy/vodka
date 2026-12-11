@@ -261,6 +261,40 @@ function translateUiText(value: string): string {
     return `Suppression du fichier de shaders externe : ${match[1]}`
   }
 
+  if ((match = value.match(/^Windows ran out of virtual memory \/ pagefile \(os error 1455\): (.+) Click below to set your pagefile to System Managed, then restart Windows\.$/))) {
+    return `Windows a manqué de mémoire virtuelle / fichier de pagination (erreur système 1455) : ${translateUiText(match[1])} Cliquez ci-dessous pour régler le fichier de pagination sur « Géré par le système », puis redémarrez Windows.`
+  }
+  if ((match = value.match(/^Windows ran out of virtual memory \/ pagefile \(os error 1455\): Commit limit was exhausted\.(.*)$/))) {
+    const detail = match[1] ? translateUiText(match[1].trim()) : ''
+    return `La limite de mémoire engagée de Windows a été atteinte (mémoire virtuelle / fichier de pagination, erreur système 1455).${detail ? ' ' + detail : ''}`
+  }
+  if ((match = value.match(/^(Out of VRAM \/ memory|GPU Driver Reset \/ Device Removed) \((0x[0-9A-F]+)\): (.+)$/i))) {
+    const prefix = match[1].startsWith('Out of') ? 'Mémoire vidéo / mémoire insuffisante' : 'Réinitialisation du pilote GPU / périphérique supprimé'
+    const tail = match[3]
+    const pending = tail.match(/^(\d+) PC Setup fixes? (?:is|are) not applied yet \((.+)\)\. Apply them below and try again\.$/)
+    if (pending) {
+      const names = pending[2].split(', ').map(name => translateUiText(name)).join(', ')
+      return `${prefix} (${match[2]}) : ${pending[1]} correction(s) de Configuration PC ne sont pas encore appliquées (${names}). Appliquez-les ci-dessous, puis réessayez.`
+    }
+    const passed = tail.match(/^your PC Setup checks already pass\. (?:To reduce GPU memory pressure: (.+)\.)? If it keeps happening, share your logs from Open Logs Folder\.$/)
+    if (passed) {
+      const tipMap: Record<string, string> = {
+        'lower Texture Detail (-1 or -2)': 'réduisez le détail des textures (-1 ou -2)',
+        'try Frame Generation Off': 'essayez de désactiver la génération d’images',
+        'lower Upscaler Mode to Balanced or Performance': 'réglez le mode de mise à l’échelle sur Équilibré ou Performances',
+        'try Series S profile to cut VRAM usage': 'essayez le profil Series S pour réduire l’utilisation de la VRAM',
+        'close browsers and overlays (Discord, GeForce Experience, RivaTuner)': 'fermez les navigateurs et les superpositions (Discord, GeForce Experience, RivaTuner)',
+      }
+      const tips = passed[1] ? passed[1].split('; ').map(tip => {
+        const warning = tip.match(/^check (.+) in PC Setup$/)
+        return warning
+          ? `vérifiez ${warning[1].split(', ').map(name => translateUiText(name)).join(', ')} dans Configuration PC`
+          : tipMap[tip] ?? tip
+      }).join('; ') : ''
+      return `${prefix} (${match[2]}) : les vérifications de Configuration PC sont déjà satisfaisantes.${tips ? ' Pour réduire la pression sur la mémoire graphique : ' + tips + '.' : ''} Si le problème persiste, transmettez vos journaux via « Ouvrir le dossier des journaux ».`
+    }
+  }
+
   if (value.startsWith('Starting ')) return `Démarrage de ${value.slice(9)}`
   if (value.startsWith('Verifying ')) return `Vérification de ${value.slice(10)}`
   if (value.startsWith('Downloading ')) return `Téléchargement de ${value.slice(12)}`
