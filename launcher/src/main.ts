@@ -239,7 +239,6 @@ function translateUiText(value: string): string {
   if (value === 'Verifying archive files') return 'Vérification des fichiers de l’archive'
   if (value === 'Installing verified files') return 'Installation des fichiers vérifiés'
   if ((match = value.match(/^Verifying (.+)$/))) return `Vérification de ${match[1]}`
-  if ((match = value.match(/^Downloading (.+)$/))) return `Téléchargement de ${match[1]}`
   if ((match = value.match(/^Could not check for updates\. GitHub: (.+)\. git\.gtahub\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${match[1]}. Miroir git.gtahub.st : ${match[2]}`
   if ((match = value.match(/^(.+?) returned HTTP (\d{3})$/))) return `${match[1]} a renvoyé le code HTTP ${match[2]}`
   if ((match = value.match(/^(Downloading official archive|Verifying archive files|Installing verified files|Downloading .+?|Verifying .+?|Installing .+?): (.+)$/s))) {
@@ -265,7 +264,6 @@ function translateUiText(value: string): string {
   if (value === 'Opening the runtime archive') return 'Ouverture de l’archive du composant'
   if ((match = value.match(/^Finding (.+) in the runtime archive$/))) return `Recherche de ${match[1]} dans l’archive du composant`
   if ((match = value.match(/^Installing (.+)$/))) return `Installation de ${match[1]}`
-  if ((match = value.match(/^Opening (.+)$/))) return `Ouverture de ${match[1]}`
   if ((match = value.match(/^(.+) is not a verified file or archive for (.+)$/))) return `${match[1]} n’est pas un fichier ou une archive vérifié(e) pour ${match[2]}`
   if ((match = value.match(/^SHA-256 mismatch: (.+) does not match a file for (.+)$/))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond à aucun fichier de ${match[2]}`
   if ((match = value.match(/^SHA-256 mismatch for (.+)\. Expected ([a-f0-9]+), received ([a-f0-9]+)$/i))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond pas : attendue ${match[2]}, obtenue ${match[3]}`
@@ -275,7 +273,6 @@ function translateUiText(value: string): string {
   if (value === 'Release is missing SHA256SUMS.txt — cannot verify update integrity') return 'Le fichier SHA256SUMS.txt est absent de la version publiée : intégrité de la mise à jour impossible à vérifier'
   if (value === 'Refusing download from an unknown host') return 'Téléchargement refusé depuis un hôte inconnu'
   if (value === 'Refusing checksums from an unknown host') return 'Sommes de contrôle refusées depuis un hôte inconnu'
-  if ((match = value.match(/^Could not check for updates\. GitHub: (.+)\. git\.gtahub\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${translateUiText(match[1])}. Miroir git.gtahub.st : ${translateUiText(match[2])}`
   if ((match = value.match(/^Reading the (.+) release response$/))) return `Lecture de la réponse de publication de ${match[1]}`
   if ((match = value.match(/^Parsing the (.+) release metadata$/))) return `Analyse des métadonnées de publication de ${match[1]}`
   if ((match = value.match(/^SHA256SUMS\.txt did not contain a SHA-256 entry for (.+)$/))) return `SHA256SUMS.txt ne contient aucune empreinte SHA-256 pour ${match[1]}`
