@@ -223,6 +223,10 @@ function translateUiText(value: string): string {
   if ((match = value.match(/^Only ([\d.,]+) GB free on the shader cache drive: keep at least 20 GB free\.$/))) return `Il ne reste que ${match[1]} Go sur le disque du cache de shaders : gardez au moins 20 Go libres.`
   if ((match = value.match(/^([\d.,]+) GB free on the shader cache drive\.$/))) return `${match[1]} Go libres sur le disque du cache de shaders.`
   if ((match = value.match(/^Imported (\d+) save files\.(.*)$/))) return `${match[1]} fichiers de sauvegarde importés.${match[2]}`
+  if ((match = value.match(/^Data folder changed\. Existing saves in "(.+)" were not moved — use PC Setup → Import Saves if you want to copy them here\.$/))) return `Le dossier de données a changé. Les sauvegardes existantes dans "${match[1]}" n’ont pas été déplacées — utilisez Configuration PC → Importer les sauvegardes pour les copier ici.`
+  if ((match = value.match(/^Enter a valid number for (.+)\.$/))) return `Saisissez un nombre valide pour ${match[1]}.`
+  if ((match = value.match(/^Saved · (.+)$/))) return `Enregistré · ${translateUiText(match[1])}`
+  if ((match = value.match(/^Installing (.+)…$/))) return `Installation de ${translateUiText(match[1])}…`
 
   if ((match = value.match(/^Custom and small \(up to ([\d.,]+) GB; commit limit ~([\d.,]+) GB\)\. The game and shader compiler can crash with os error 1455 \/ 0xC0000409 when commit runs out\.$/))) {
     return `Personnalisé et insuffisant (jusqu’à ${match[1]} Go ; limite de mémoire engagée d’environ ${match[2]} Go). Le jeu et le compilateur de shaders peuvent planter lorsque cette limite est atteinte (erreurs 1455 / 0xC0000409).`
@@ -2571,7 +2575,7 @@ function drawRuntimeProgress(): void {
         : update.bytes > 0
           ? formatBytes(update.bytes)
           : ''
-      if (labelEl) labelEl.textContent = sizeText ? `${translateUiText(update.message)} · ${sizeText}` : t(update.message)
+      if (labelEl) labelEl.textContent = sizeText ? `${translateUiText(update.message)} · ${sizeText}` : translateUiText(update.message)
 
       const hasTotal = update.total != null && update.total > 0
       const pct = hasTotal ? Math.min(100, Math.round((Math.min(update.bytes, update.total!) / update.total!) * 100)) : null
@@ -3801,7 +3805,7 @@ function drawUpdateUi(): void {
 
   if (updateInstalling) {
     const p = updateProgress
-    const msg = p?.message || 'Preparing update…'
+    const msg = translateUiText(p?.message || 'Preparing update…')
     const hasTotal = p?.total != null && p.total > 0
     const pct = hasTotal ? Math.min(100, Math.round((p!.bytes / p!.total!) * 100)) : null
     const detail =
