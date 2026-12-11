@@ -1,5 +1,6 @@
 import { extraLocales, zhCNExtra } from './locales/extra'
 import { zhCN } from './locales/zh-CN'
+import { fr } from './locales/fr'
 import type { Language } from './types'
 
 export const LAUNCHER_LANGUAGES: readonly [Language, string][] = [
@@ -37,7 +38,7 @@ function lookup(source: string): string {
   if (language === 'zh-CN') {
     return Object.hasOwn(ZH_CN_MERGED, source) ? ZH_CN_MERGED[source] : source
   }
-  const table = extraLocales[language]
+  const table = language === 'fr' ? fr : extraLocales[language]
   return table && Object.hasOwn(table, source) ? table[source] : source
 }
 
