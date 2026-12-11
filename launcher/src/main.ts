@@ -267,6 +267,12 @@ function translateUiText(value: string): string {
   if ((match = value.match(/^(.+) is not a verified file or archive for (.+)$/))) return `${match[1]} n’est pas un fichier ou une archive vérifié(e) pour ${match[2]}`
   if ((match = value.match(/^SHA-256 mismatch: (.+) does not match a file for (.+)$/))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond à aucun fichier de ${match[2]}`
   if ((match = value.match(/^SHA-256 mismatch for (.+)\. Expected ([a-f0-9]+), received ([a-f0-9]+)$/i))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond pas : attendue ${match[2]}, obtenue ${match[3]}`
+  if (value === 'An installation is already in progress') return 'Une installation est déjà en cours'
+  if (value === 'Another installation or update is already in progress') return 'Une autre installation ou mise à jour est déjà en cours'
+  if ((match = value.match(/^No saves in (.+)$/))) return `Aucune sauvegarde trouvée dans ${match[1]}`
+  if (value === 'Could not find the shader-replace folder to clean.') return 'Impossible de trouver le dossier shader-replace à nettoyer.'
+  if ((match = value.match(/^Nothing to apply for (.+)$/))) return `Aucune action à appliquer pour ${match[1]}`
+  if (value === 'Starting PowerShell') return 'Démarrage de PowerShell'
   if (value === 'Unknown runtime package') return 'Environnement inconnu'
   if (value === 'Choose at least one runtime file') return 'Sélectionnez au moins un fichier d’environnement'
   if (value === 'Release is missing vodka-win64.zip') return 'L’archive vodka-win64.zip est absente de la version publiée'
