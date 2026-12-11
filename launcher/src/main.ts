@@ -30,7 +30,7 @@ import {
   type LaunchFieldMeta,
   type SegmentedOption,
 } from './controls'
-import { LAUNCHER_LANGUAGES, setLanguage, t } from './i18n'
+import { LAUNCHER_LANGUAGES, getLanguage, setLanguage, t } from './i18n'
 import {
   applyThemeToDocument,
   buildThemeForPreset,
@@ -201,6 +201,33 @@ function esc(value: unknown): string {
     '"': '&quot;',
     "'": '&#39;',
   })[ch]!)
+}
+
+
+function translateUiText(value: string): string {
+  const direct = t(value)
+  if (direct !== value || getLanguage() !== 'fr') return direct
+  let match: RegExpMatchArray | null
+  if ((match = value.match(/^Custom, up to ([\\d.,]+) GB\\.$/))) return `Personnalisé, jusqu’à ${match[1]} Go.`
+  if ((match = value.match(/^System managed, but only ([\\d.,]+) GB free on ([A-Z]:) — Windows needs ~20 GB free to grow the pagefile or the game can crash with os error 1455\\.$/))) return `Géré par le système, mais il ne reste que ${match[1]} Go sur ${match[2]} : Windows a besoin d’environ 20 Go libres pour agrandir le fichier d’échange, sinon le jeu risque de planter (erreur 1455).`
+  if ((match = value.match(/^Version (\\d+)\\.(\\d+)\\.$/))) return `Version ${match[1]}.${match[2]}.`
+  if ((match = value.match(/^(.+) Older than (\\d+)\\.(\\d+): update for DLSS 4 \/ Frame Generation and fewer driver resets\\.$/))) return `${match[1]} Version antérieure à ${match[2]}.${match[3]} : mettez à jour pour profiter de DLSS 4 et de la génération d’images, et réduire les réinitialisations du pilote.`
+  if ((match = value.match(/^Matches the recommendation for ([\\d.,]+) GB: (.+)\\.$/))) return `Conforme à la recommandation pour ${match[1]} Go : ${match[2]}.`
+  if ((match = value.match(/^Recommended for ([\\d.,]+) GB: (.+)\\.$/))) return `Recommandé pour ${match[1]} Go : ${match[2]}.`
+  if ((match = value.match(/^Missing: (.+)\\. Re-copy your game dump\\.$/))) return `Fichiers manquants : ${match[1]}. Recopiez votre copie du jeu.`
+  if ((match = value.match(/^Clean \\((\\d+) VODKA shader files, no foreign shader packs\\)\\.$/))) return `Propre (${match[1]} fichiers de shaders VODKA, aucun pack externe).`
+  if ((match = value.match(/^(.+) running: its overlay can crash Frame Generation or cost frames\\. Close it if you have problems\\.$/))) return `${match[1]} est en cours d’exécution : sa surcouche peut faire planter la génération d’images ou réduire les performances. Fermez-la en cas de problème.`
+  if ((match = value.match(/^(.+) running: it can swap triggers and bumpers or send each button twice\\. Close it while playing \\(VODKA reads Xbox, PlayStation and most pads directly\\)\\.$/))) return `${match[1]} est en cours d’exécution : il peut intervertir les gâchettes et les boutons de tranche ou envoyer chaque commande deux fois. Fermez-le pendant le jeu (VODKA gère directement les manettes Xbox, PlayStation et la plupart des autres manettes).`
+  if ((match = value.match(/^([\\d.,]+) GB RAM: 16 GB or more is needed; keep the pagefile System Managed and close other apps\\.$/))) return `${match[1]} Go de RAM : 16 Go ou plus sont nécessaires. Laissez le fichier d’échange en gestion automatique par Windows et fermez les autres applications.`
+  if ((match = value.match(/^([\\d.,]+) GB RAM\\.$/))) return `${match[1]} Go de RAM.`
+  if ((match = value.match(/^Only ([\\d.,]+) GB free on the shader cache drive: keep at least 20 GB free\\.$/))) return `Il ne reste que ${match[1]} Go sur le disque du cache de shaders : gardez au moins 20 Go libres.`
+  if ((match = value.match(/^([\\d.,]+) GB free on the shader cache drive\\.$/))) return `${match[1]} Go libres sur le disque du cache de shaders.`
+  if ((match = value.match(/^Imported (\\d+) save files\\.(.*)$/))) return `${match[1]} fichiers de sauvegarde importés.${match[2]}`
+  if (value.startsWith('Starting ')) return `Démarrage de ${value.slice(9)}`
+  if (value.startsWith('Verifying ')) return `Vérification de ${value.slice(10)}`
+  if (value.startsWith('Downloading ')) return `Téléchargement de ${value.slice(12)}`
+  if (value.startsWith('Installing ')) return `Installation de ${value.slice(11)}`
+  return value
 }
 
 function displayToken(value: string): string {
@@ -458,10 +485,10 @@ function renderNotice(): void {
   host.classList.toggle('error', notice.error)
   const actionsHtml = notice.actions?.length
     ? `<div class="notice-actions">${notice.actions
-        .map(a => `<button type="button" class="btn sm${a.primary ? ' primary' : ''}" data-action="${esc(a.action)}"><span>${esc(a.label)}</span></button>`)
+        .map(a => `<button type="button" class="btn sm${a.primary ? ' primary' : ''}" data-action="${esc(a.action)}"><span>${esc(translateUiText(a.label))}</span></button>`)
         .join('')}</div>`
     : ''
-  host.innerHTML = `<div class="notice-body"><span>${esc(notice.text)}</span>${actionsHtml}</div>
+  host.innerHTML = `<div class="notice-body"><span>${esc(translateUiText(notice.text))}</span>${actionsHtml}</div>
     <button type="button" class="notice-close" data-action="dismiss-notice" aria-label="${esc(t('Dismiss notice'))}">${icons.close}</button>`
 }
 
@@ -705,7 +732,7 @@ function updateTopbarLiveChip(): void {
   } else if (runtimeBusy) {
     chip.hidden = false
     const label = el('topbar-live-label')
-    if (label) label.textContent = runtimeProgress?.message ? t('Installing · {0}', runtimeProgress.message) : t('Installing runtimes…')
+    if (label) label.textContent = runtimeProgress?.message ? t('Installing · {0}', translateUiText(runtimeProgress.message)) : t('Installing runtimes…')
   } else {
     chip.hidden = true
   }
@@ -1008,7 +1035,7 @@ function updateShaderDrawer(): void {
     } else if (!process.message || /^preparing shaders$/i.test(process.message.trim()) || /^starting/i.test(process.message.trim())) {
       msgEl.textContent = t('Scanning game shader archives (~1–2 min on first pass)…')
     } else {
-      msgEl.textContent = process.message
+      msgEl.textContent = translateUiText(process.message)
     }
   }
   if (cancelBtn) cancelBtn.disabled = stopping
@@ -2526,7 +2553,7 @@ function drawRuntimeProgress(): void {
         : update.bytes > 0
           ? formatBytes(update.bytes)
           : ''
-      if (labelEl) labelEl.textContent = sizeText ? `${t(update.message)} · ${sizeText}` : t(update.message)
+      if (labelEl) labelEl.textContent = sizeText ? `${translateUiText(update.message)} · ${sizeText}` : t(update.message)
 
       const hasTotal = update.total != null && update.total > 0
       const pct = hasTotal ? Math.min(100, Math.round((Math.min(update.bytes, update.total!) / update.total!) * 100)) : null
@@ -3410,17 +3437,17 @@ function renderSetupRow(check: SetupCheck): string {
       <div class="runtime-info">
         <div class="runtime-title-line">
           <span class="dot ${dot}"></span>
-          <h2 class="runtime-title">${esc(t(check.title))}</h2>
+          <h2 class="runtime-title">${esc(translateUiText(check.title))}</h2>
           <span class="runtime-tag setup-tag-${esc(check.status)}">${esc(label)}</span>
         </div>
-        <p class="runtime-detail">${esc(t(check.detail))}</p>
-        ${result ? `<p class="runtime-files-note">${esc(t(result))}</p>` : ''}
+        <p class="runtime-detail">${esc(translateUiText(check.detail))}</p>
+        ${result ? `<p class="runtime-files-note">${esc(translateUiText(result))}</p>` : ''}
       </div>
       <div class="runtime-actions">
         ${
           check.fix
             ? `<button type="button" class="btn sm ${check.status === 'bad' ? 'primary' : ''}" data-action="setup-fix" data-fix="${esc(check.id)}"${busy || setupBusy ? ' disabled' : ''} title="${esc(flags)}">
-                ${busy ? icons.refresh : icons.check}<span>${esc(t(busy ? 'Applying…' : check.fix))}</span>
+                ${busy ? icons.refresh : icons.check}<span>${esc(translateUiText(busy ? 'Applying…' : check.fix))}</span>
               </button>`
             : ''
         }
@@ -3441,7 +3468,7 @@ function renderSaves(): string {
               <div class="runtime-info">
                 <div class="runtime-title-line">
                   <span class="dot ok"></span>
-                  <h2 class="runtime-title">${esc(t(src.label))}</h2>
+                  <h2 class="runtime-title">${esc(translateUiText(src.label))}</h2>
                   <span class="runtime-tag">${src.slots} ${esc(t(src.slots === 1 ? 'save' : 'saves'))}</span>
                 </div>
                 <p class="runtime-detail">${esc(src.dataDir)} · ${esc(t('newest {0}', when))}</p>
