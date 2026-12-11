@@ -33,7 +33,6 @@ export const zhCNExtra: Record<string, string> = {
 }
 
 export const extraLocales: Partial<Record<Language, Record<string, string>>> = {
-  fr,
   'zh-TW': {
     Play: '啟動遊戲',
     'PC Setup': '電腦設定',

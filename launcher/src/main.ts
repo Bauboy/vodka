@@ -664,7 +664,7 @@ function getTopbarSubtitle(): string {
   switch (tab) {
     case 'Play':
       return ready
-        ? `VODKA v${boot?.appVersion ?? ''} · Quick settings save automatically and apply when the game starts.`
+        ? t('VODKA v{0} · Quick settings save automatically and apply when the game starts.', boot?.appVersion ?? '')
         : 'Two steps: point VODKA at the game and at vodka.exe. Everything else is set up for you.'
     case 'Setup':
       return 'Checks your PC for the usual causes of crashes and low FPS, and fixes them in one click.'
