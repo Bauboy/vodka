@@ -268,8 +268,8 @@ function translateUiText(value: string): string {
   if ((match = value.match(/^Verifying (.+)$/))) return `Vérification de ${match[1]}`
   if ((match = value.match(/^Could not check for updates\. GitHub: (.+)\. git\.gtahub\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${match[1]}. Miroir git.gtahub.st : ${match[2]}`
   if (value === 'Could not determine VODKA install directory') return 'Impossible de déterminer le dossier d’installation de VODKA'
-  if ((match = value.match(/^Download from GitHub failed \\((.+)\\); the mirror could not be reached either \\((.+)\\)$/s))) return `Échec du téléchargement depuis GitHub (${match[1]}) ; le miroir n’a pas pu être contacté non plus (${match[2]})`
-  if ((match = value.match(/^Download from GitHub failed \\((.+)\\); the mirror does not have v(.+) yet$/s))) return `Échec du téléchargement depuis GitHub (${match[1]}) ; le miroir ne propose pas encore la version ${match[2]}`
+  if ((match = value.match(/^Download from GitHub failed \((.+)\); the mirror could not be reached either \((.+)\)$/s))) return `Échec du téléchargement depuis GitHub (${match[1]}) ; le miroir n’a pas pu être contacté non plus (${match[2]})`
+  if ((match = value.match(/^Download from GitHub failed \((.+)\); the mirror does not have v(.+) yet$/s))) return `Échec du téléchargement depuis GitHub (${match[1]}) ; le miroir ne propose pas encore la version ${match[2]}`
   if ((match = value.match(/^(.+?) returned HTTP (\d{3})$/))) return `${match[1]} a renvoyé le code HTTP ${match[2]}`
   if ((match = value.match(/^(Downloading official archive|Verifying archive files|Installing verified files|Downloading .+?|Verifying .+?|Installing .+?): (.+)$/s))) {
     const labels: Record<string, string> = {
