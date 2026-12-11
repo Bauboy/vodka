@@ -1159,9 +1159,9 @@ function renderFirstRunSetup(): string {
   const step2Done = pathStates.larpExe.state === 'ok'
   const extraIssue =
     pathStates.dataDir.state !== 'ok'
-      ? `Data directory: ${pathStates.dataDir.detail}`
+      ? t('Data directory: {0}', translateUiText(pathStates.dataDir.detail))
       : pathStates.cacheDir.state !== 'ok'
-        ? `Cache directory: ${pathStates.cacheDir.detail}`
+        ? t('Cache directory: {0}', translateUiText(pathStates.cacheDir.detail))
         : ''
 
   return `
@@ -1172,7 +1172,7 @@ function renderFirstRunSetup(): string {
           <div class="step-copy">
             <strong>${esc(t('Choose your game folder'))}</strong>
             <small class="${pathStates.gameDir.state === 'error' ? 'bad' : ''}">${esc(
-              step1Done ? config.paths.gameDir : pathStates.gameDir.state === 'error' ? pathStates.gameDir.detail : t('Folder containing game_scarlett_master.exe'),
+              step1Done ? config.paths.gameDir : pathStates.gameDir.state === 'error' ? translateUiText(pathStates.gameDir.detail) : t('Folder containing game_scarlett_master.exe'),
             )}</small>
           </div>
           <button type="button" class="btn ${step1Done ? 'sm' : 'primary sm'}" data-pick="gameDir">
@@ -1184,7 +1184,7 @@ function renderFirstRunSetup(): string {
           <div class="step-copy">
             <strong>${esc(t('Locate vodka.exe'))}</strong>
             <small class="${pathStates.larpExe.state === 'error' ? 'bad' : ''}">${esc(
-              step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? pathStates.larpExe.detail : t('Found automatically when placed beside the launcher'),
+              step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? translateUiText(pathStates.larpExe.detail) : t('Found automatically when placed beside the launcher'),
             )}</small>
           </div>
           <button type="button" class="btn ${step2Done ? 'sm' : step1Done ? 'primary sm' : 'sm'}" data-pick="larpExe">
