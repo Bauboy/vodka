@@ -224,21 +224,21 @@ function translateUiText(value: string): string {
   if ((match = value.match(/^([\d.,]+) GB free on the shader cache drive\.$/))) return `${match[1]} Go libres sur le disque du cache de shaders.`
   if ((match = value.match(/^Imported (\d+) save files\.(.*)$/))) return `${match[1]} fichiers de sauvegarde importés.${match[2]}`
 
-  if ((match = value.match(/^Custom and small \\(up to ([\\d.,]+) GB; commit limit ~([\\d.,]+) GB\\)\\. The game and shader compiler can crash with os error 1455 \/ 0xC0000409 when commit runs out\\.$/))) {
-    return `Personnalisé et insuffisant (jusqu’à ${match[1]} Go ; limite de mémoire engagée d’environ ${match[2]} Go). Le jeu et le compilateur de shaders peuvent planter lorsque cette limite est atteinte (erreurs 1455 / 0xC0000409).`
+  if ((match = value.match(/^Custom and small \(up to ([\d.,]+) GB; commit limit ~([\d.,]+) GB\)\. The game and shader compiler can crash with os error 1455 \/ 0xC0000409 when commit runs out\.$/))) {
+    return \`Personnalisé et insuffisant (jusqu’à \${match[1]} Go ; limite de mémoire engagée d’environ \${match[2]} Go). Le jeu et le compilateur de shaders peuvent planter lorsque cette limite est atteinte (erreurs 1455 / 0xC0000409).\`
   }
-  if ((match = value.match(/^(.+ · [\\d.,]+) GB VRAM\\.$/))) return `${match[1]} Go de VRAM.`
-  if ((match = value.match(/^(.+ · [\\d.,]+) GB VRAM)\\. VODKA is tuned and tested on NVIDIA only; AMD cards often crash in the shader compiler\\. LarpCity has a separate AMD build\\.$/))) {
-    return `${match[1].replace(/ GB VRAM$/, ' Go de VRAM')}. VODKA est optimisé et testé uniquement sur NVIDIA ; les cartes AMD peuvent provoquer des plantages du compilateur de shaders. LarpCity dispose d’une version AMD distincte.`
+  if ((match = value.match(/^(.+ · [\d.,]+ GB VRAM)$/))) return \`\${match[1].replace(/ GB VRAM$/, ' Go de VRAM')}\`
+  if ((match = value.match(/^(.+ · [\d.,]+ GB VRAM)\. VODKA is tuned and tested on NVIDIA only; AMD cards often crash in the shader compiler\. LarpCity has a separate AMD build\.$/))) {
+    return \`\${match[1].replace(/ GB VRAM$/, ' Go de VRAM')}. VODKA est optimisé et testé uniquement sur NVIDIA ; les cartes AMD peuvent provoquer des plantages du compilateur de shaders. LarpCity dispose d’une version AMD distincte.\`
   }
-  if ((match = value.match(/^Found (\\d+) foreign file\\(s\\) in shader-replace \\(Victory \/ ReVictory shader pack detected via \.shader-pack-version\\)\\. Foreign shader packs use a different layout and cause missing pipelines \/ a black 3D world\\.$/))) {
-    return `${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace (pack de shaders Victory / ReVictory détecté via .shader-pack-version). Ces packs utilisent une structure différente et peuvent provoquer des pipelines manquants ou un monde 3D noir.`
+  if ((match = value.match(/^Found (\d+) foreign file\(s\) in shader-replace \(Victory \/ ReVictory shader pack detected via \.shader-pack-version\)\. Foreign shader packs use a different layout and cause missing pipelines \/ a black 3D world\.$/))) {
+    return \`\${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace (pack de shaders Victory / ReVictory détecté via .shader-pack-version). Ces packs utilisent une structure différente et peuvent provoquer des pipelines manquants ou un monde 3D noir.\`
   }
-  if ((match = value.match(/^Found (\\d+) unrecognized file\\(s\\) in shader-replace \\((\\d+) foreign \.dxil\\)\\. Mixing shader packs from other forks \\(Victory, LarpCity, etc\\.\\) causes missing pipelines and a black 3D world\\.$/))) {
-    return `${match[1]} fichier(s) non reconnu(s) dans shader-replace (${match[2]} fichier(s) .dxil externe(s)). Mélanger des packs de shaders d’autres forks (Victory, LarpCity, etc.) provoque des pipelines manquants et un monde 3D noir.`
+  if ((match = value.match(/^Found (\d+) unrecognized file\(s\) in shader-replace \((\d+) foreign \.dxil\)\. Mixing shader packs from other forks \(Victory, LarpCity, etc\.\) causes missing pipelines and a black 3D world\.$/))) {
+    return \`\${match[1]} fichier(s) non reconnu(s) dans shader-replace (\${match[2]} fichier(s) .dxil externe(s)). Mélanger des packs de shaders d’autres forks (Victory, LarpCity, etc.) provoque des pipelines manquants et un monde 3D noir.\`
   }
-  if ((match = value.match(/^Found (\\d+) unrecognized extra file\\(s\\) in shader-replace\\. Clean them so only VODKA's shipped shaders remain\\.$/))) {
-    return `${match[1]} fichier(s) supplémentaire(s) non reconnu(s) dans shader-replace. Nettoyez ce dossier pour ne conserver que les shaders fournis avec VODKA.`
+  if ((match = value.match(/^Found (\d+) unrecognized extra file\(s\) in shader-replace\. Clean them so only VODKA's shipped shaders remain\.$/))) {
+    return \`\${match[1]} fichier(s) supplémentaire(s) non reconnu(s) dans shader-replace. Nettoyez ce dossier pour ne conserver que les shaders fournis avec VODKA.\`
   }
 
   if (value.startsWith('Starting ')) return `Démarrage de ${value.slice(9)}`
