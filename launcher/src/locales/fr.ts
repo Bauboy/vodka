@@ -974,4 +974,5 @@ export const fr: Readonly<Record<string, string>> = {
   'Runtimes': 'Environnements',
   'Console': 'Console',
   'Translate and cache the game\'s shaders ahead of play': 'Traduire et mettre en cache les shaders du jeu avant de jouer',
+  'Custom': 'Personnalisé',
 }
