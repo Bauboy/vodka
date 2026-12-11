@@ -1646,7 +1646,7 @@ function renderPathSettingRow(key: keyof Paths): string {
           <div class="setting-label-row">
             <span class="dot ${dotCls}" id="path-dot-${field.key}"></span>
             <label class="setting-label" for="path-${field.key}">${esc(t(field.label))}</label>
-            <span class="path-state-inline ${stateCls}" id="path-state-${field.key}">${esc(t(st.detail))}</span>
+            <span class="path-state-inline ${stateCls}" id="path-state-${field.key}">${esc(translateUiText(st.detail))}</span>
           </div>
           <p class="setting-desc">${esc(t(field.help))}</p>
         </div>
