@@ -952,4 +952,63 @@ export const fr: Readonly<Record<string, string>> = {
   'Async Compute Queue': 'File de calcul asynchrone',
   'Runs compute workloads on a dedicated D3D12 compute queue for higher 1% lows. Turn Off if you experience GPU device-removed crashes on older drivers.': 'Exécute les calculs sur une file de calcul D3D12 dédiée pour de meilleurs 1 % bas. Désactivez en cas de plantages « GPU device-removed » avec d’anciens pilotes.',
   'Locks presents to your display refresh (sync interval 1) to eliminate screen tearing, including with DLSS Frame Generation when supported by your driver.': 'Verrouille la présentation sur le taux de rafraîchissement de l’écran (intervalle de synchronisation 1) pour supprimer le déchirement, y compris avec la génération d’images DLSS si le pilote le permet.',
+
+  // Descriptions et libellés de paramètres ajoutés après vérification des clés manquantes
+  'Sends the game\'s own PS5 trigger effects to L2/R2 (gun resistance, the throttle notch in cars), with the PS5 rumble curve and the light bar. USB and Bluetooth; turns on by itself when a DualSense is connected.': 'Transmet aux gâchettes L2/R2 les effets PS5 du jeu (résistance des armes, cran de l’accélérateur dans les voitures), avec la courbe de vibration PS5 et la barre lumineuse. Fonctionne en USB et Bluetooth et s’active automatiquement lorsqu’une manette DualSense est connectée.',
+  'Plays the game\'s PS5 haptic effects on the controller\'s actuators. USB cable only; the controller speaker stays silent.': 'Reproduit les effets haptiques PS5 du jeu via les actionneurs de la manette. Connexion USB uniquement ; le haut-parleur de la manette reste silencieux.',
+  'Loads the bundled VI-Ultrawide mod by outcome: renders at your monitor\'s own resolution (21:9, 32:9) with the HUD and menus fitted to it. Options in ultrawide\\\\uw-options.ini.': 'Charge le mod VI-Ultrawide fourni : le jeu s’affiche à la résolution native de votre écran (21:9, 32:9), avec le HUD et les menus adaptés. Options dans ultrawide\\\\uw-options.ini.',
+  'Uses DXGI tearing presents for lowest latency and G-SYNC/FreeSync. Turn Off if you see a horizontal tear line on non-VRR or hybrid laptop displays.': 'Utilise la présentation DXGI avec tearing pour réduire au minimum la latence et prendre en charge G-SYNC/FreeSync. Désactivez cette option si une ligne de déchirement apparaît sur un écran sans VRR ou sur un écran d’ordinateur portable hybride.',
+  'Command recording threads (valid range: 5–8; runtime clamps outside this range).': 'Nombre de threads d’enregistrement des commandes (plage valide : 5 à 8 ; toute valeur en dehors de cette plage est automatiquement ajustée).',
+  'Texture Retention Cache Budget': 'Budget du cache de conservation des textures',
+  'Optional MiB cap (LARP_KEPT_MIPS_MB) for keeping streamed texture mips resident in VRAM. Leave blank for Auto (128–512 MiB); 16–32 GB GPUs can raise this (e.g. 1024–2048) to reduce re-uploads.': 'Limite facultative en Mio (LARP_KEPT_MIPS_MB) pour conserver en VRAM les niveaux de détail des textures chargées en continu. Laissez vide pour le mode Auto (128 à 512 Mio) ; les GPU de 16 à 32 Go peuvent augmenter cette valeur (par exemple 1 024 à 2 048) afin de réduire les rechargements.',
+  'Output display resolution. 16:10 sizes (2560×1600, 1920×1200, ...) turn on the bundled any-resolution patches (VI-Ultrawide) automatically; uw-options.ini is not used with them.': 'Résolution de sortie de l’écran. Les résolutions au format 16:10 (2560×1600, 1920×1200, etc.) activent automatiquement les correctifs multi-résolutions fournis (VI-Ultrawide) ; le fichier uw-options.ini n’est pas utilisé dans ce cas.',
+  'Render at a lower internal resolution and reconstruct cleanly with DLSS, FSR, or XeSS.': 'Effectue le rendu à une résolution interne inférieure, puis reconstruit l’image avec DLSS, FSR ou XeSS.',
+  'Inserts generated frames between rendered frames for smoother motion (FSR is 2×; XeSS is 2× on NVIDIA/AMD and up to 4× on Intel Arc).': 'Insère des images générées entre les images rendues pour fluidifier les mouvements (FSR : ×2 ; XeSS : ×2 sur NVIDIA/AMD et jusqu’à ×4 sur Intel Arc).',
+  'DLSS uses NVIDIA Streamline (2×–4×); FSR works on any GPU (2×); XeSS runs at 2× on NVIDIA/AMD and 2×–4× on Intel Arc.': 'DLSS utilise NVIDIA Streamline (×2 à ×4) ; FSR fonctionne sur tous les GPU (×2) ; XeSS fonctionne en ×2 sur NVIDIA/AMD et en ×2 à ×4 sur Intel Arc.',
+  'How far objects and grass are drawn. Below 100% cuts CPU draw calls in the city; changes apply live.': 'Définit la distance d’affichage des objets et de l’herbe. Une valeur inférieure à 100 % réduit les appels de rendu du processeur en ville ; les changements sont appliqués immédiatement.',
+  'How many pedestrians spawn. Lower cuts CPU AI and draw load; changes apply live.': 'Définit le nombre de piétons présents. Une valeur plus faible réduit la charge de l’IA et du rendu sur le processeur ; les changements sont appliqués immédiatement.',
+  'How many road and parked vehicles spawn. Lower cuts CPU simulation and draw load; changes apply live.': 'Définit le nombre de véhicules en circulation et en stationnement. Une valeur plus faible réduit la charge de simulation et de rendu sur le processeur ; les changements sont appliqués immédiatement.',
+
+  // Libellés de navigation et états dynamiques
+  'Play': 'Jouer',
+  'Settings': 'Paramètres',
+  'Runtimes': 'Environnements',
+  'Console': 'Console',
+  'Translate and cache the game\'s shaders ahead of play': 'Traduire et mettre en cache les shaders du jeu avant de jouer',
+  'Custom': 'Personnalisé',
+  // Textes complémentaires de l’interface et des paramètres
+  'will be created on edit': 'sera créé lors de la modification',
+  'In-game preset: Classic.': 'Préréglage en jeu : Classique.',
+  'Make sure GTA VI\'s in-game controller scheme (Pause → Settings → Controls) is set to Classic so Shift sprints, Ctrl crouches, Space jumps, and PC key prompts match your bindings.': 'Vérifiez que le schéma de commandes de GTA VI (Pause → Paramètres → Commandes) est réglé sur Classique : Maj permet de sprinter, Ctrl de s’accroupir et Espace de sauter. Les indications des touches PC correspondront ainsi à vos assignations.',
+  'Check for updates': 'Rechercher des mises à jour',
+  'Browse': 'Parcourir',
+  'Intel XeSS 3.0.2 Runtime Required': 'Environnement d’exécution Intel XeSS 3.0.2 requis',
+  'Download verified Intel XeSS SR + Frame Gen + XeLL DLLs in one click.': 'Téléchargez en un clic les DLL vérifiées Intel XeSS SR, Frame Generation et XeLL.',
+  'Install XeSS': 'Installer XeSS',
+  'Recommended Setup:': 'Configuration recommandée :',
+  'Enable': 'Activez',
+  'for smooth 60+ FPS on AMD and Intel GPUs.': 'pour obtenir une fluidité supérieure à 60 images/s sur les GPU AMD et Intel.',
+  'Native DLSS Frame Gen (RTX 20/30/40/50):': 'Génération d’images DLSS native (RTX 20/30/40/50) :',
+  'Install the {0} runtime to use this setting.': 'Installez l’environnement d’exécution {0} pour utiliser ce paramètre.',
+  'Applies NVIDIA driver profile tweaks via vodka nvprofile (may ask for admin rights).': 'Applique des ajustements au profil du pilote NVIDIA via la commande vodka nvprofile (des droits administrateur peuvent être demandés).',
+  // Libellés et messages complémentaires
+  'Resolution': 'Résolution',
+  'Upscaler': 'Mise à l’échelle',
+  'Auto': 'Automatique',
+  'Built-in': 'Intégré',
+  'Built-in MFG-Unlocker v1.7.3 unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.': 'Le MFG-Unlocker v1.7.3 intégré déverrouille la génération d’images DLSS NVIDIA Streamline (×2 à ×4) et Reflex, avec une qualité d’image bien supérieure à celle de la génération d’images FSR.',
+  // Interface : statistiques, console, environnements et configuration
+  'to look at': 'à vérifier',
+  // Accessibilité et derniers libellés de l’interface
+  'VODKA by skuza': 'VODKA par skuza',
+  // Environnements et vérifications du PC
+  'XeSS Super Resolution and Frame Generation + XeLL (2× on NVIDIA/AMD, 2×–4× on Intel Arc).': 'Super résolution XeSS et génération d’images + XeLL (×2 sur NVIDIA/AMD, ×2 à ×4 sur Intel Arc).',
+  // Messages du moteur et de progression
+  'Creating the shader cache directory': 'Création du dossier de cache des shaders',
+  'Turned off. The game needs one: crashes with os error 1455 are likely.': 'Désactivé. Le jeu en a besoin : des plantages avec l’erreur système 1455 sont probables.',
+  'newest {0}': 'plus récente : {0}',
+  'save': 'sauvegarde',
+  'saves': 'sauvegardes',
+  'Intel XeSS runs at 2× on NVIDIA/AMD (3×/4× require Intel Arc).': 'Intel XeSS fonctionne en 2× sur NVIDIA/AMD (3×/4× nécessitent Intel Arc).',
+  'AMD FSR inserts 1 generated frame (2×) on any GPU.': 'AMD FSR insère une image générée (2×) sur tous les GPU.',
 }
