@@ -217,6 +217,11 @@ function translateUiText(value: string): string {
   }
   let match: RegExpMatchArray | null
   if ((match = value.match(/^Reading process output: (.+)$/s))) return `Lecture de la sortie du processus : ${match[1]}`
+  if (value === 'An operation is already running') return 'Une opération est déjà en cours'
+  if ((match = value.match(/^Removing foreign shader file (.+)$/))) return `Suppression du fichier de shaders externe ${match[1]}`
+  if ((match = value.match(/^Found (\\d+) foreign file\\(s\\) in shader-replace \\(Victory \/ ReVictory shader pack detected via \.shader-pack-version\\)\\. Foreign shader packs use a different layout and cause missing pipelines \/ a black 3D world\\.$/))) return `${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace (pack de shaders Victory / ReVictory détecté via .shader-pack-version). Les packs de shaders externes utilisent une structure différente et provoquent des pipelines manquants ou un monde 3D noir.`
+  if ((match = value.match(/^Found (\\d+) unrecognized file\\(s\\) in shader-replace \\((\\d+) foreign \.dxil\\)\\. Mixing shader packs from other forks \\(Victory, LarpCity, etc\\.\\) causes missing pipelines and a black 3D world\\.$/))) return `${match[1]} fichier(s) non reconnu(s) trouvé(s) dans shader-replace (dont ${match[2]} fichier(s) .dxil externe(s)). Mélanger des packs de shaders provenant d’autres forks (Victory, LarpCity, etc.) provoque des pipelines manquants ou un monde 3D noir.`
+  if ((match = value.match(/^Found (\\d+) unrecognized extra file\\(s\\) in shader-replace\\. Clean them so only VODKA's shipped shaders remain\\.$/))) return `${match[1]} fichier(s) supplémentaire(s) non reconnu(s) trouvé(s) dans shader-replace. Supprimez-les pour ne conserver que les shaders fournis avec VODKA.`
   if ((match = value.match(/^Warning: found (\d+) foreign file\(s\) in shader-replace(.*?) — foreign shader packs can cause missing pipelines or a black 3D world\. Open PC Setup -> Remove foreign shaders to clean it\.$/s))) {
     const marker = match[2].includes('Victory / ReVictory')
       ? ' (pack de shaders Victory / ReVictory détecté)'
