@@ -1004,7 +1004,7 @@ function updateShaderDrawer(): void {
 
   if (msgEl) {
     if (hasDeterminate) {
-      msgEl.textContent = `Translating shaders · ${done.toLocaleString()} / ${total.toLocaleString()}`
+      msgEl.textContent = t('Translating shaders · {0} / {1}', done.toLocaleString(), total.toLocaleString())
     } else if (!process.message || /^preparing shaders$/i.test(process.message.trim()) || /^starting/i.test(process.message.trim())) {
       msgEl.textContent = t('Scanning game shader archives (~1–2 min on first pass)…')
     } else {
@@ -1289,7 +1289,7 @@ function renderPlay(): string {
             <div class="shader-drawer-title">
               <span class="dot live"></span>
               <span>${esc(t('Preparing Shaders'))}</span>
-              <span class="shader-drawer-msg" id="shader-msg">Starting…</span>
+              <span class="shader-drawer-msg" id="shader-msg">${esc(t('Starting…'))}</span>
             </div>
             <div class="shader-drawer-right">
               <span class="shader-pct" id="shader-pct">…</span>
@@ -1393,7 +1393,7 @@ function renderTitleSettingRow(def: Definition): string {
       <div class="${cellClass}">
         <button type="button" class="btn sm icon-only ghost revert-btn"
           data-revert-kind="${isRes ? 'option' : 'setting'}" data-revert-key="${esc(def.key)}"
-          title="Reset ${esc(t(def.label))}" aria-label="Reset ${esc(t(def.label))}"${dim.disabled ? ' disabled' : ''}>${icons.revert}</button>
+          title="${esc(t('Reset {0}', t(def.label)))}" aria-label="${esc(t('Reset {0}', t(def.label)))}"${dim.disabled ? ' disabled' : ''}>${icons.revert}</button>
         ${controlHtml}
       </div>
     </div>`
@@ -1498,7 +1498,7 @@ function renderLaunchFieldRow(field: LaunchFieldMeta): string {
       <div class="${cellClass}">
         <button type="button" class="btn sm icon-only ghost revert-btn"
           data-revert-kind="option" data-revert-key="${esc(field.key)}"
-          title="Reset ${esc(t(field.label))}" aria-label="Reset ${esc(t(field.label))}"${dim.disabled ? ' disabled' : ''}>${icons.revert}</button>
+          title="${esc(t('Reset {0}', t(field.label)))}" aria-label="${esc(t('Reset {0}', t(field.label)))}"${dim.disabled ? ' disabled' : ''}>${icons.revert}</button>
         ${controlHtml}
       </div>
     </div>`
@@ -1531,7 +1531,7 @@ function renderPathSettingRow(key: keyof Paths): string {
         <input class="input" id="path-${field.key}" data-path="${field.key}" spellcheck="false"
           value="${esc(val)}" placeholder="${esc(t(field.help))}" title="${esc(val)}">
         ${clearBtn}
-        <button type="button" class="btn sm" data-pick="${field.key}">${icons.folder}<span>Browse</span></button>
+        <button type="button" class="btn sm" data-pick="${field.key}">${icons.folder}<span>${esc(t('Browse'))}</span></button>
       </div>
     </div>`
 }
@@ -1606,7 +1606,7 @@ function renderDlssRuntimeCallouts(): string {
         </div>
         <div class="callout-actions">
           <button type="button" class="btn sm primary" data-runtime="${esc(id)}" data-unavailable="${unavailable}"${disabled ? ' disabled' : ''}>
-            ${icons.download}<span>Install ${esc(label)}</span>
+            ${icons.download}<span>${esc(t('Install'))} ${esc(label)}</span>
           </button>
         </div>
       </div>`)
@@ -1980,10 +1980,10 @@ function renderKeybindsTab(): string {
     <div class="kb-toolbar">
       <div class="kb-toolbar-meta">
         <span class="kb-toolbar-path" title="${esc(bindingsPath)}">${esc(bindingsPath || 'bindings.ini')}${bindingsExists ? '' : ' (will be created on edit)'}</span>
-        <span class="kb-toolbar-hint">Click any binding to rebind with keyboard, mouse buttons (LMB–MB5), or scroll wheel. Esc cancels capture.</span>
+        <span class="kb-toolbar-hint">${esc(t('Click any binding to rebind with keyboard, mouse buttons (LMB–MB5), or scroll wheel. Esc cancels capture.'))}</span>
       </div>
-      <button type="button" class="btn sm ghost" data-action="reload-bindings" title="Reload bindings.ini from disk">
-        ${icons.refresh}<span>Reload</span>
+      <button type="button" class="btn sm ghost" data-action="reload-bindings" title="${esc(t('Reload bindings.ini from disk'))}">
+        ${icons.refresh}<span>${esc(t('Reload'))}</span>
       </button>
     </div>
 
@@ -2326,7 +2326,7 @@ function renderSettings(): string {
   return `
     <div class="settings-shell">
       <div class="tabs-row">
-        <div class="underline-tabs" role="tablist" aria-label="Settings categories">
+        <div class="underline-tabs" role="tablist" aria-label="${esc(t('Settings categories'))}">
           ${settingsTabs
             .map(
               item => `<button type="button" class="underline-tab" role="tab" data-settings-tab="${item.id}" aria-selected="${settingsTab === item.id}">${esc(t(item.label))}</button>`,
@@ -4288,7 +4288,7 @@ async function applyUiScale(): Promise<void> {
 
 function renderUiScaleControl(): string {
   const current = readUiScale()
-  return `<div class="segmented" role="radiogroup" aria-label="Interface size">${UI_SCALE_CHOICES.map(
+  return `<div class="segmented" role="radiogroup" aria-label="${esc(t('Interface size'))}">${UI_SCALE_CHOICES.map(
     ([value, label]) =>
       `<button type="button" class="seg-btn" data-ui-scale="${value}" aria-pressed="${value === current}">${label}</button>`,
   ).join('')}</div>`
@@ -4337,7 +4337,7 @@ function mountShell(): void {
   app.innerHTML = `
     <div class="app-frame" id="app-frame">
       <div class="titlebar" data-tauri-drag-region>
-        <div class="win-controls" aria-label="Window controls">
+        <div class="win-controls" aria-label="${esc(t('Window controls'))}">
           <button type="button" class="win-btn" data-action="win-min" title="${esc(t('Minimize'))}" aria-label="${esc(t('Minimize window'))}">${icons.winMin}</button>
           <button type="button" class="win-btn" id="win-max-btn" data-action="win-max" title="${esc(t('Maximize'))}" aria-label="${esc(t('Maximize window'))}">${icons.winMax}</button>
           <button type="button" class="win-btn close" data-action="win-close" title="${esc(t('Close'))}" aria-label="${esc(t('Close window'))}">${icons.winClose}</button>
@@ -4345,12 +4345,12 @@ function mountShell(): void {
       </div>
 
       <div class="shell">
-        <aside class="rail" aria-label="Launcher navigation">
-          <div class="wordmark" data-tauri-drag-region aria-label="VODKA by skuza">
+        <aside class="rail" aria-label="${esc(t('Launcher navigation'))}">
+          <div class="wordmark" data-tauri-drag-region aria-label="${esc(t('VODKA by skuza'))}">
             <span class="wordmark-name" data-tauri-drag-region>VODKA</span>
             <span class="wordmark-by" data-tauri-drag-region>by skuza</span>
           </div>
-          <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="Primary views">
+          <nav class="rail-nav" role="tablist" aria-orientation="vertical" aria-label="${esc(t('Primary views'))}">
             ${TABS.map(
               item => `
               <button type="button" class="nav-item" id="tab-${item.id}" role="tab"
@@ -4390,7 +4390,7 @@ function mountShell(): void {
                 <h1 class="page-title" id="topbar-title">${esc(t('Play'))}</h1>
                 <p class="page-meta" id="topbar-meta"></p>
               </header>
-              <div class="update-banner" id="update-banner" role="region" aria-label="VODKA update" hidden></div>
+              <div class="update-banner" id="update-banner" role="region" aria-label="${esc(t('VODKA update'))}" hidden></div>
               <div class="notice" id="notice" role="status" hidden></div>
               <div id="pane" role="tabpanel"></div>
             </div>
