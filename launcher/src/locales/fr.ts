@@ -1002,4 +1002,10 @@ export const fr: Readonly<Record<string, string>> = {
   'VODKA by skuza': 'VODKA par skuza',
   // Environnements et vérifications du PC
   'XeSS Super Resolution and Frame Generation + XeLL (2× on NVIDIA/AMD, 2×–4× on Intel Arc).': 'Super résolution XeSS et génération d’images + XeLL (×2 sur NVIDIA/AMD, ×2 à ×4 sur Intel Arc).',
+  // Messages du moteur et de progression
+  'Creating the shader cache directory': 'Création du dossier de cache des shaders',
+  'Turned off. The game needs one: crashes with os error 1455 are likely.': 'Désactivé. Le jeu en a besoin : des plantages avec l’erreur système 1455 sont probables.',
+  'newest {0}': 'plus récente : {0}',
+  'save': 'sauvegarde',
+  'saves': 'sauvegardes',
 }
