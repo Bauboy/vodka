@@ -1554,7 +1554,7 @@ function renderUpscalingCallout(): string {
         <div class="callout-body">
           <span class="callout-icon">${icons.info}</span>
           <p class="callout-text">
-            <strong>${esc(t('Recommended Setup:'))}</strong> ${esc(t('Enable'))} <strong>FSR Quality</strong> ${esc(t('and'))} <strong>FSR 2× Frame Generation</strong> ${esc(t('for smooth 60+ FPS on AMD and Intel GPUs.'))}
+            <strong>${esc(t('Recommended Setup:'))}</strong> ${esc(t('Enable'))} <strong>FSR Quality</strong> et <strong>FSR 2× Frame Generation</strong> ${esc(t('for smooth 60+ FPS on AMD and Intel GPUs.'))}
           </p>
         </div>
         <div class="callout-actions">
@@ -1569,7 +1569,7 @@ function renderUpscalingCallout(): string {
       <div class="callout-body">
         <span class="callout-icon">${icons.spark}</span>
         <p class="callout-text">
-          <strong>${esc(t('Native DLSS Frame Gen (RTX 20/30/40/50):'))}</strong> Built-in <strong>MFG-Unlocker v1.7.3</strong> unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.
+          <strong>${esc(t('Native DLSS Frame Gen (RTX 20/30/40/50):'))}</strong> ${esc(t('Built-in MFG-Unlocker v1.7.3 unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.'))}
         </p>
       </div>
       <div class="callout-actions">
@@ -1990,7 +1990,7 @@ function renderKeybindsTab(): string {
     <div class="callout">
       <div class="callout-body">
         <span class="callout-icon">${icons.info}</span>
-        <span class="callout-text"><strong>In-game preset: Classic.</strong> Make sure GTA VI's in-game controller scheme (<strong>Pause → Settings → Controls</strong>) is set to <strong>Classic</strong> so <strong>Shift</strong> sprints, <strong>Ctrl</strong> crouches, <strong>Space</strong> jumps, and PC key prompts match your bindings.</span>
+        <span class="callout-text"><strong>${esc(t('In-game preset: Classic.'))}</strong> ${esc(t('Make sure GTA VI\'s in-game controller scheme (Pause → Settings → Controls) is set to Classic so Shift sprints, Ctrl crouches, Space jumps, and PC key prompts match your bindings.'))}</span>
       </div>
     </div>
 
