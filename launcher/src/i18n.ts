@@ -20,6 +20,7 @@ export const LAUNCHER_LANGUAGES: readonly [Language, string][] = [
 
 const SUPPORTED = new Set<string>(LAUNCHER_LANGUAGES.map(([code]) => code))
 const ZH_CN_MERGED: Record<string, string> = { ...zhCN, ...zhCNExtra }
+const FR_MERGED: Record<string, string> = { ...fr, ...(extraLocales.fr ?? {}) }
 
 let language: Language = 'en'
 
@@ -38,7 +39,7 @@ function lookup(source: string): string {
   if (language === 'zh-CN') {
     return Object.hasOwn(ZH_CN_MERGED, source) ? ZH_CN_MERGED[source] : source
   }
-  const table = language === 'fr' ? fr : extraLocales[language]
+  const table = language === 'fr' ? FR_MERGED : extraLocales[language]
   return table && Object.hasOwn(table, source) ? table[source] : source
 }
 
