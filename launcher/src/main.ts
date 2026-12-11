@@ -360,7 +360,38 @@ function translateUiText(value: string): string {
     }
   }
 
-  if ((match = value.match(/^Apply missing fixes \((\d+)\)$/))) return `Appliquer les corrections manquantes (${match[1]})`
+  if ((match = value.match(/^Starting (Play|Prepare Shaders|NVIDIA Shader Profile)$/))) {
+    const labels: Record<string, string> = {
+      Play: 'Démarrage du jeu',
+      'Prepare Shaders': 'Préparation des shaders',
+      'NVIDIA Shader Profile': 'Démarrage du profil de shaders NVIDIA',
+    }
+    return labels[match[1]]
+  }
+  if ((match = value.match(/^(Play|Prepare Shaders|NVIDIA Shader Profile) finished$/))) {
+    const labels: Record<string, string> = {
+      Play: 'Le jeu est terminé',
+      'Prepare Shaders': 'La préparation des shaders est terminée',
+      'NVIDIA Shader Profile': 'Le profil de shaders NVIDIA est terminé',
+    }
+    return labels[match[1]]
+  }
+  if ((match = value.match(/^(Play|Prepare Shaders|NVIDIA Shader Profile) ended unexpectedly$/))) {
+    const labels: Record<string, string> = {
+      Play: 'Le jeu s’est arrêté de manière inattendue',
+      'Prepare Shaders': 'La préparation des shaders s’est arrêtée de manière inattendue',
+      'NVIDIA Shader Profile': 'Le profil de shaders NVIDIA s’est arrêté de manière inattendue',
+    }
+    return labels[match[1]]
+  }
+  if ((match = value.match(/^(Play|Prepare Shaders|NVIDIA Shader Profile) ended with exit code (-?\\d+) \\((0x[0-9a-f]+)\\)$/i))) {
+    const labels: Record<string, string> = {
+      Play: 'Le jeu',
+      'Prepare Shaders': 'La préparation des shaders',
+      'NVIDIA Shader Profile': 'Le profil de shaders NVIDIA',
+    }
+    return `${labels[match[1]]} s’est terminé avec le code de sortie ${match[2]} (${match[3]})`
+  }
 
   if (value.startsWith('Starting ')) return `Démarrage de ${value.slice(9)}`
   if (value.startsWith('Verifying ')) return `Vérification de ${value.slice(10)}`
