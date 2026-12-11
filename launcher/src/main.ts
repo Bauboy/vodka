@@ -226,7 +226,22 @@ function translateUiText(value: string): string {
   if ((match = value.match(/^Data folder changed\. Existing saves in "(.+)" were not moved — use PC Setup → Import Saves if you want to copy them here\.$/))) return `Le dossier de données a changé. Les sauvegardes existantes dans "${match[1]}" n’ont pas été déplacées — utilisez Configuration PC → Importer les sauvegardes pour les copier ici.`
   if ((match = value.match(/^Enter a valid number for (.+)\.$/))) return `Saisissez un nombre valide pour ${match[1]}.`
   if ((match = value.match(/^Saved · (.+)$/))) return `Enregistré · ${translateUiText(match[1])}`
-  if ((match = value.match(/^Installing (.+)…$/))) return `Installation de ${translateUiText(match[1])}…`
+  if ((match = value.match(/^Fetching checksums for v(.+)…$/))) return `Récupération des sommes de contrôle pour la version ${match[1]}…`
+  if (value === 'Downloading official archive') return 'Téléchargement de l’archive officielle'
+  if (value === 'Verifying archive files') return 'Vérification des fichiers de l’archive'
+  if (value === 'Installing verified files') return 'Installation des fichiers vérifiés'
+  if ((match = value.match(/^Verifying (.+)$/))) return `Vérification de ${match[1]}`
+  if ((match = value.match(/^Downloading (.+)$/))) return `Téléchargement de ${match[1]}`
+  if ((match = value.match(/^Could not check for updates\\. GitHub: (.+)\\. git\\.gtahub\\.st: (.+)$/s))) return `Impossible de vérifier les mises à jour. GitHub : ${match[1]}. Miroir git.gtahub.st : ${match[2]}`
+  if ((match = value.match(/^(.+?) returned HTTP (\\d{3})$/))) return `${match[1]} a renvoyé le code HTTP ${match[2]}`
+  if ((match = value.match(/^(.+?) exceeds the (download size|file size) limit$/))) return `${match[1]} dépasse la limite de taille autorisée`
+  if ((match = value.match(/^SHA-256 mismatch for (.+): expected ([a-f0-9]+), got ([a-f0-9]+)$/i))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond pas : attendue ${match[2]}, obtenue ${match[3]}`
+  if (value === 'Unknown runtime package') return 'Environnement inconnu'
+  if (value === 'Choose at least one runtime file') return 'Sélectionnez au moins un fichier d’environnement'
+  if (value === 'Release is missing vodka-win64.zip') return 'L’archive vodka-win64.zip est absente de la version publiée'
+  if (value === 'Release is missing SHA256SUMS.txt — cannot verify update integrity') return 'Le fichier SHA256SUMS.txt est absent de la version publiée : intégrité de la mise à jour impossible à vérifier'
+  if (value === 'Refusing download from an unknown host') return 'Téléchargement refusé depuis un hôte inconnu'
+  if (value === 'Refusing checksums from an unknown host') return 'Sommes de contrôle refusées depuis un hôte inconnu'
 
   if ((match = value.match(/^Custom and small \(up to ([\d.,]+) GB; commit limit ~([\d.,]+) GB\)\. The game and shader compiler can crash with os error 1455 \/ 0xC0000409 when commit runs out\.$/))) {
     return `Personnalisé et insuffisant (jusqu’à ${match[1]} Go ; limite de mémoire engagée d’environ ${match[2]} Go). Le jeu et le compilateur de shaders peuvent planter lorsque cette limite est atteinte (erreurs 1455 / 0xC0000409).`
@@ -455,7 +470,8 @@ function getFieldDimState(key: string): { disabled: boolean; offHint?: string } 
  * ============================================================================ */
 
 function setNotice(text?: unknown, error = false, actions?: NoticeAction[]): void {
-  notice = text === undefined || text === '' ? undefined : { text: String(text), error, actions }
+  const message = text === undefined || text === '' ? undefined : translateUiText(String(text))
+  notice = message === undefined ? undefined : { text: message, error, actions }
   renderNotice()
 }
 
