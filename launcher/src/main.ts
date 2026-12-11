@@ -3480,7 +3480,7 @@ function renderSaves(): string {
   const rows = list.length
     ? list
         .map(src => {
-          const when = src.newest ? new Date(src.newest * 1000).toLocaleString() : 'unknown date'
+          const when = src.newest ? new Date(src.newest * 1000).toLocaleString() : t('unknown date')
           return `
             <article class="runtime-row">
               <div class="runtime-info">
