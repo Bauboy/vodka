@@ -351,7 +351,6 @@ export const fr: Readonly<Record<string, string>> = {
   'try Ray Tracing Off to test stability': 'essayez de désactiver le ray tracing pour tester la stabilité',
   'Turn on Frame Generation above to choose DLSS or FSR.': 'Activez la génération d’images ci-dessus pour choisir DLSS ou FSR.',
   'Turn on Frame Generation above to use MFG-Unlocker.': 'Activez la génération d’images ci-dessus pour utiliser le MFG-Unlocker.',
-  'Turn on Upscaler Sharpening above to choose RCAS or CAS.': 'Activez la netteté de la mise à l’échelle ci-dessus pour choisir RCAS ou CAS.',
   'Two steps: point VODKA at the game and at vodka.exe. Everything else is set up for you.': 'Deux étapes : indiquez à VODKA le jeu et vodka.exe. Tout le reste est déjà configuré.',
   'Ultra': 'Ultra',
   'Ultra Perf': 'Ultra performance',
