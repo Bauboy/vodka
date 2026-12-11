@@ -173,7 +173,7 @@ export const fr: Readonly<Record<string, string>> = {
   'Import local verified files': 'Importer des fichiers locaux vérifiés',
   'Import runtime files': 'Importer les fichiers de composants',
   'Import saves': 'Importer les sauvegardes',
-  'Info': 'Info',
+  'Info': 'Informations',
   'Initializing…': 'Initialisation…',
   'Inserts generated frames between rendered ones.': 'Insère des images générées entre les images calculées.',
   'Install': 'Installer',
