@@ -462,7 +462,7 @@ function renderNotice(): void {
         .join('')}</div>`
     : ''
   host.innerHTML = `<div class="notice-body"><span>${esc(notice.text)}</span>${actionsHtml}</div>
-    <button type="button" class="notice-close" data-action="dismiss-notice" aria-label="Dismiss notice">${icons.close}</button>`
+    <button type="button" class="notice-close" data-action="dismiss-notice" aria-label="${esc(t('Dismiss notice'))}">${icons.close}</button>`
 }
 
 function flashSaved(label: string): void {
@@ -480,16 +480,16 @@ function updateSyncPill(): void {
   if (!pill) return
   if (savingCount > 0) {
     pill.classList.add('is-busy')
-    pill.innerHTML = `<span class="dot live"></span><span>Saving…</span>`
+    pill.innerHTML = `<span class="dot live"></span><span>${esc(t('Saving…'))}</span>`
   } else if (saveFlashText) {
     pill.classList.remove('is-busy')
     pill.innerHTML = `<span class="dot ok"></span><span>${esc(saveFlashText)}</span>`
   } else {
     pill.classList.remove('is-busy')
-    pill.innerHTML = `<span class="dot ok"></span><span>Auto-saved</span>`
+    pill.innerHTML = `<span class="dot ok"></span><span>${esc(t('Auto-saved'))}</span>`
   }
   pill.classList.toggle('is-flash', savingCount === 0 && !!saveFlashText)
-  pill.title = 'Changes save automatically'
+  pill.title = t('Changes save automatically')
 }
 
 function saveConfig(flashLabel?: string): Promise<void> {
@@ -657,27 +657,27 @@ function getPageTitleHtml(): string {
   if (process?.active && process.kind === 'play') return 'Playing <b>GTA VI</b>'
   if (process?.active && process.kind === 'shaders') return esc(t('Prepare Shaders'))
   if (!ready) return 'Set up <b>VODKA</b>'
-  return esc(t('Ready to play'))
+  return esc(t(t('Ready to play')))
 }
 
 function getTopbarSubtitle(): string {
   switch (tab) {
     case 'Play':
       return ready
-        ? `VODKA v${boot?.appVersion ?? ''} · Quick settings save automatically and apply when the game starts.`
-        : 'Two steps: point VODKA at the game and at vodka.exe. Everything else is set up for you.'
+        ? t('VODKA v{0} · Quick settings save automatically and apply when the game starts.', boot?.appVersion ?? '')
+        : t('Two steps: point VODKA at the game and at vodka.exe. Everything else is set up for you.')
     case 'Setup':
-      return 'Checks your PC for the usual causes of crashes and low FPS, and fixes them in one click.'
+      return t('Checks your PC for the usual causes of crashes and low FPS, and fixes them in one click.')
     case 'Settings':
-      return 'Synced with settings.ini and the launcher config. Changes save automatically and apply the next time the game starts.'
+      return t('Synced with settings.ini and the launcher config. Changes save automatically and apply the next time the game starts.')
     case 'Runtimes': {
       const verified = packages.filter(p => p.status === 'Verified').length
       return runtimesChecked
-        ? `${verified} / ${packages.length} verified · SHA-256`
+        ? t('{0} / {1} verified · SHA-256', verified, packages.length)
         : 'Signed runtimes & MFG-Unlocker'
     }
     case 'Console':
-      return `${logLines.length.toLocaleString()} lines captured`
+      return t('{0} lines captured', logLines.length.toLocaleString())
   }
 }
 
@@ -697,15 +697,15 @@ function updateTopbarLiveChip(): void {
           process.done != null && process.total != null && process.total > 0
             ? ` ${Math.round((Math.min(process.done, process.total) / process.total) * 100)}%`
             : ''
-        label.textContent = `Shaders${pct}`
+        label.textContent = t('Shaders{0}', pct)
       } else {
-        label.textContent = 'NV Profile…'
+        label.textContent = t('NV Profile…')
       }
     }
   } else if (runtimeBusy) {
     chip.hidden = false
     const label = el('topbar-live-label')
-    if (label) label.textContent = runtimeProgress?.message ? `Installing · ${runtimeProgress.message}` : 'Installing runtimes…'
+    if (label) label.textContent = runtimeProgress?.message ? t('Installing · {0}', runtimeProgress.message) : t('Installing runtimes…')
   } else {
     chip.hidden = true
   }
@@ -756,7 +756,7 @@ function updateChrome(): void {
     statusDot.className = 'dot'
     if (stopping) {
       statusDot.classList.add('warn')
-      statusText.textContent = 'Stopping…'
+      statusText.textContent = t('Stopping…')
     } else if (process?.active) {
       statusDot.classList.add('live')
       if (process.kind === 'play') {
@@ -767,28 +767,28 @@ function updateChrome(): void {
           process.done != null && process.total != null && process.total > 0
             ? ` · ${Math.round((Math.min(process.done, process.total) / process.total) * 100)}%`
             : ''
-        statusText.textContent = `Shaders${pct}`
+        statusText.textContent = t('Shaders{0}', pct)
       } else {
         statusText.textContent = 'NV Profile…'
       }
     } else if (starting) {
       statusDot.classList.add('live')
-      statusText.textContent = 'Starting…'
+      statusText.textContent = t('Starting…')
     } else if (updateInstalling) {
       statusDot.classList.add('live')
-      statusText.textContent = 'Updating…'
+      statusText.textContent = t('Updating…')
     } else if (runtimeBusy) {
       statusDot.classList.add('live')
-      statusText.textContent = 'Installing…'
+      statusText.textContent = t('Installing…')
     } else if (process?.failed) {
       statusDot.classList.add('danger')
-      statusText.textContent = 'Last run failed'
+      statusText.textContent = t('Last run failed')
     } else if (ready) {
       statusDot.classList.add('ok')
       statusText.textContent = 'Ready to play'
     } else {
       statusDot.classList.add('warn')
-      statusText.textContent = 'Setup required'
+      statusText.textContent = t('Setup required')
     }
   }
 
@@ -1006,7 +1006,7 @@ function updateShaderDrawer(): void {
     if (hasDeterminate) {
       msgEl.textContent = `Translating shaders · ${done.toLocaleString()} / ${total.toLocaleString()}`
     } else if (!process.message || /^preparing shaders$/i.test(process.message.trim()) || /^starting/i.test(process.message.trim())) {
-      msgEl.textContent = 'Scanning game shader archives (~1–2 min on first pass)…'
+      msgEl.textContent = t('Scanning game shader archives (~1–2 min on first pass)…')
     } else {
       msgEl.textContent = process.message
     }
@@ -4338,9 +4338,9 @@ function mountShell(): void {
     <div class="app-frame" id="app-frame">
       <div class="titlebar" data-tauri-drag-region>
         <div class="win-controls" aria-label="Window controls">
-          <button type="button" class="win-btn" data-action="win-min" title="Minimize" aria-label="Minimize window">${icons.winMin}</button>
-          <button type="button" class="win-btn" id="win-max-btn" data-action="win-max" title="Maximize" aria-label="Maximize window">${icons.winMax}</button>
-          <button type="button" class="win-btn close" data-action="win-close" title="Close" aria-label="Close window">${icons.winClose}</button>
+          <button type="button" class="win-btn" data-action="win-min" title="${esc(t('Minimize'))}" aria-label="${esc(t('Minimize window'))}">${icons.winMin}</button>
+          <button type="button" class="win-btn" id="win-max-btn" data-action="win-max" title="${esc(t('Maximize'))}" aria-label="${esc(t('Maximize window'))}">${icons.winMax}</button>
+          <button type="button" class="win-btn close" data-action="win-close" title="${esc(t('Close'))}" aria-label="${esc(t('Close window'))}">${icons.winClose}</button>
         </div>
       </div>
 
