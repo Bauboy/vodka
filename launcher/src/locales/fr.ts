@@ -875,6 +875,8 @@ export const fr: Readonly<Record<string, string>> = {
   'Choose the game folder in Settings → Game & Paths first.': 'Choisissez d’abord le dossier du jeu dans Paramètres → Jeu et dossiers.',
   'The files the game checks at start are there.': 'Les fichiers que le jeu vérifie au démarrage sont présents.',
   'None running. If buttons still feel swapped, turn off Steam Input for VODKA (when added to Steam) and the controller\'s own remap app (e.g. SCUF).': 'Aucun en cours. Si les boutons semblent encore inversés, désactivez Steam Input pour VODKA (une fois ajouté à Steam) et l’application de remappage de la manette (ex. SCUF).',
+  'Set Pagefile to System Managed': 'Régler le fichier de pagination sur Géré par le système',
+  'Free up 20+ GB on your Windows drive (or add a pagefile on another SSD) and close browsers/heavy apps.': 'Libérez au moins 20 Go sur votre disque Windows (ou ajoutez un fichier de pagination sur un autre SSD) et fermez les navigateurs et les applications gourmandes.',
   'Set to System Managed': 'Réglé sur Géré par le système',
   'Open LarpCity releases': 'Ouvrir les versions de LarpCity',
   'Get the latest driver': 'Obtenir le dernier pilote',
