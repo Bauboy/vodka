@@ -245,6 +245,13 @@ function translateUiText(value: string): string {
   }
   if ((match = value.match(/^(.+?) exceeds the (download size|file size) limit$/))) return `${match[1]} dépasse la limite de taille autorisée`
   if ((match = value.match(/^SHA-256 mismatch for (.+): expected ([a-f0-9]+), got ([a-f0-9]+)$/i))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond pas : attendue ${match[2]}, obtenue ${match[3]}`
+  if ((match = value.match(/^Updated to v(.+) — restarting VODKA…$/))) return `Mise à jour vers la version ${match[1]} — redémarrage de VODKA…`
+  if (value === 'Update archive exceeds size limit' || value === 'Update archive exceeded size limit') return 'L’archive de mise à jour dépasse la taille maximale autorisée'
+  if ((match = value.match(/^Archive member (.+) exceeds size limit$/)) || (match = value.match(/^Archive member (.+) exceeded size limit$/))) return `Le fichier ${match[1]} dans l’archive dépasse la taille maximale autorisée`
+  if ((match = value.match(/^Checking (.+) for VODKA updates$/))) return `Vérification des mises à jour de VODKA auprès de ${match[1]}`
+  if ((match = value.match(/^(.+) returned HTTP (\d{3})$/))) return `${match[1]} a renvoyé le code HTTP ${match[2]}`
+  if (value === 'Downloaded release archive contained no VODKA files') return 'L’archive téléchargée ne contient aucun fichier VODKA'
+  if (value === 'VODKA update is already up to date') return 'VODKA est déjà à jour'
   if (value === 'Unknown runtime package') return 'Environnement inconnu'
   if (value === 'Choose at least one runtime file') return 'Sélectionnez au moins un fichier d’environnement'
   if (value === 'Release is missing vodka-win64.zip') return 'L’archive vodka-win64.zip est absente de la version publiée'
