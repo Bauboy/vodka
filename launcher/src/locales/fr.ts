@@ -1008,4 +1008,6 @@ export const fr: Readonly<Record<string, string>> = {
   'newest {0}': 'plus récente : {0}',
   'save': 'sauvegarde',
   'saves': 'sauvegardes',
+  'Intel XeSS runs at 2× on NVIDIA/AMD (3×/4× require Intel Arc).': 'Intel XeSS fonctionne en 2× sur NVIDIA/AMD (3×/4× nécessitent Intel Arc).',
+  'AMD FSR inserts 1 generated frame (2×) on any GPU.': 'AMD FSR insère une image générée (2×) sur tous les GPU.',
 }
