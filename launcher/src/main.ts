@@ -1924,7 +1924,7 @@ function renderKeybindsTab(): string {
               }
               return `<span class="kb-pill">
                 <button type="button" class="kb-pill-key" data-kb-capture="${esc(action.key)}" data-kb-index="${idx}" title="${esc(t('Click to rebind ({0})', token))}">${esc(formatKeyLabel(token))}</button>
-                <button type="button" class="kb-pill-remove" data-kb-remove="${esc(action.key)}" data-kb-index="${idx}" aria-label="Remove ${esc(token)} from ${esc(t(action.label))}">${icons.close}</button>
+                <button type="button" class="kb-pill-remove" data-kb-remove="${esc(action.key)}" data-kb-index="${idx}" aria-label="${esc(t('Remove {0} from {1}', token, t(action.label)))}">${icons.close}</button>
               </span>`
             })
             .join('')
