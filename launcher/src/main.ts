@@ -3569,7 +3569,7 @@ function renderSaves(): string {
                   <span class="runtime-tag">${src.slots} ${esc(t(src.slots === 1 ? 'save' : 'saves'))}</span>
                 </div>
                 <p class="runtime-detail">${esc(src.dataDir)} · ${esc(t('newest {0}', when))}</p>
-                ${setupResults['saves:' + src.dataDir] ? `<p class="runtime-files-note">${esc(setupResults['saves:' + src.dataDir])}</p>` : ''}
+                ${setupResults['saves:' + src.dataDir] ? `<p class="runtime-files-note">${esc(translateUiText(setupResults['saves:' + src.dataDir]))}</p>` : ''}
               </div>
               <div class="runtime-actions">
                 <button type="button" class="btn sm primary" data-action="saves-import" data-source="${esc(src.dataDir)}"${setupBusy ? ' disabled' : ''}>
@@ -3812,7 +3812,7 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
       await applyAllSetupFixes()
       break
     case 'saves-browse': {
-      const chosen = await open({ title: 'Select your LarpCity folder', directory: true, multiple: false })
+      const chosen = await open({ title: t('Select your LarpCity folder'), directory: true, multiple: false })
       if (typeof chosen === 'string') {
         savesExtra = chosen
         await refreshSetup()
