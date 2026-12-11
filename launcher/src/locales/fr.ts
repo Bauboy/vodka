@@ -996,4 +996,6 @@ export const fr: Readonly<Record<string, string>> = {
   'Auto': 'Automatique',
   'Built-in': 'Intégré',
   'Built-in MFG-Unlocker v1.7.3 unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.': 'Le MFG-Unlocker v1.7.3 intégré déverrouille la génération d’images DLSS NVIDIA Streamline (×2 à ×4) et Reflex, avec une qualité d’image bien supérieure à celle de la génération d’images FSR.',
+  // Interface : statistiques, console, environnements et configuration
+  'to look at': 'à vérifier',
 }
