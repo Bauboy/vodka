@@ -354,6 +354,8 @@ function translateUiText(value: string): string {
     }
   }
 
+  if ((match = value.match(/^Apply missing fixes \((\d+)\)$/))) return `Appliquer les corrections manquantes (${match[1]})`
+
   if (value.startsWith('Starting ')) return `Démarrage de ${value.slice(9)}`
   if (value.startsWith('Verifying ')) return `Vérification de ${value.slice(10)}`
   if (value.startsWith('Downloading ')) return `Téléchargement de ${value.slice(12)}`
