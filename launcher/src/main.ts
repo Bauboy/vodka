@@ -1358,10 +1358,10 @@ function renderFactsBarInner(): string {
   const totalCount = packages.length || 9
   const rtOk = runtimesChecked && verifiedCount === totalCount
   const rtLabel = !runtimesChecked
-    ? 'Checking runtimes…'
+    ? t('Checking runtimes…')
     : rtOk
-      ? `${verifiedCount}/${totalCount} runtimes verified`
-      : `${totalCount - verifiedCount} runtime${totalCount - verifiedCount === 1 ? '' : 's'} missing`
+      ? t('{0}/{1} runtimes verified', verifiedCount, totalCount)
+      : t('{0} runtime{1} missing', totalCount - verifiedCount, totalCount - verifiedCount === 1 ? '' : 's')
 
   return `
     <span class="fact-item" title="${esc(hardware?.gpu ?? '')}">
