@@ -2073,11 +2073,11 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">On-Screen Button Prompts</span></div>
-            <p class="setting-desc">Shows PC keyboard key caps matching your bindings.ini, PlayStation symbols, or Xbox icons (applies on next launch).</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('On-Screen Button Prompts'))}</span></div>
+            <p class="setting-desc">${esc(t('Shows PC keyboard key caps matching your bindings.ini, PlayStation symbols, or Xbox icons (applies on next launch).'))}</p>
           </div>
           <div class="setting-control-cell">
-            <div class="segmented" role="radiogroup" aria-label="Button Prompts">${promptStyleOptions
+            <div class="segmented" role="radiogroup" aria-label="${esc(t('Button Prompts'))}">${promptStyleOptions
               .map(
                 opt =>
                   `<button type="button" class="seg-btn" data-kb-prompts="${esc(opt.value)}" aria-pressed="${b.prompts === opt.value}">${esc(opt.label)}</button>`,
@@ -2088,8 +2088,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Native PC Actions</span></div>
-            <p class="setting-desc">Hooks GTA VI's native control system for H headlights, G quick-throw, X shoulder swap, Ctrl dive, RMB drive-by aim, and 0 ms minigame detection.</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Native PC Actions'))}</span></div>
+            <p class="setting-desc">${esc(t("Hooks GTA VI's native control system for H headlights, G quick-throw, X shoulder swap, Ctrl dive, RMB drive-by aim, and 0 ms minigame detection."))}</p>
           </div>
           <div class="setting-control-cell">
             <label class="switch">
@@ -2101,8 +2101,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Scroll-Wheel Weapon Switch</span></div>
-            <p class="setting-desc">Scroll wheel cycles weapons on foot and items inside the Weapon Wheel (Map zoom and Menus unaffected).</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Scroll-Wheel Weapon Switch'))}</span></div>
+            <p class="setting-desc">${esc(t('Scroll wheel cycles weapons on foot and items inside the Weapon Wheel (Map zoom and Menus unaffected).'))}</p>
           </div>
           <div class="setting-control-cell">
             <label class="switch">
@@ -2114,8 +2114,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Per-Seat Keyboard Driving &amp; Aircraft</span></div>
-            <p class="setting-desc">W/S gas &amp; brake, Space handbrake (cars) / boat jump (boats) / Auto Drive (Cinematic), Q/E aircraft yaw. F5 toggles off live.</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Per-Seat Keyboard Driving & Aircraft'))}</span></div>
+            <p class="setting-desc">${esc(t('W/S gas & brake, Space handbrake (cars) / boat jump (boats) / Auto Drive (Cinematic), Q/E aircraft yaw. F5 toggles off live.'))}</p>
           </div>
           <div class="setting-control-cell">
             <label class="switch">
@@ -2127,11 +2127,11 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Vehicle Camera Auto-Center</span></div>
-            <p class="setting-desc">Auto holds the camera free for 1.5s after mouse motion (GTA V PC feel). F8 cycles live in-game.</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Vehicle Camera Auto-Center'))}</span></div>
+            <p class="setting-desc">${esc(t('Auto holds the camera free for 1.5s after mouse motion (GTA V PC feel). F8 cycles live in-game.'))}</p>
           </div>
           <div class="setting-control-cell">
-            <div class="segmented" role="radiogroup" aria-label="Vehicle Camera Auto-Center">${autoCenterOptions
+            <div class="segmented" role="radiogroup" aria-label="${esc(t('Vehicle Camera Auto-Center'))}">${autoCenterOptions
               .map(
                 opt =>
                   `<button type="button" class="seg-btn" data-kb-autocenter="${esc(opt.value)}" aria-pressed="${b.vehicleAutoCenter === opt.value}">${esc(opt.label)}</button>`,
@@ -2142,11 +2142,11 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Sprint Mode</span></div>
-            <p class="setting-desc">Only used if you bind an extra Auto-Sprint key (Shift already sprints on Classic via A).</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Sprint Mode'))}</span></div>
+            <p class="setting-desc">${esc(t('Only used if you bind an extra Auto-Sprint key (Shift already sprints on Classic via A).'))}</p>
           </div>
           <div class="setting-control-cell">
-            <div class="segmented" role="radiogroup" aria-label="Sprint Mode">${sprintModeOptions
+            <div class="segmented" role="radiogroup" aria-label="${esc(t('Sprint Mode'))}">${sprintModeOptions
               .map(
                 opt =>
                   `<button type="button" class="seg-btn" data-kb-sprint="${esc(opt.value)}" aria-pressed="${b.sprintMode === opt.value}">${esc(opt.label)}</button>`,
@@ -2446,11 +2446,11 @@ function renderRuntimes(): string {
                     ? `<button type="button" class="btn sm primary" data-runtime="${esc(pkg.id)}" data-unavailable="${!config.paths.larpExe}">${icons.download}<span>${installLabel}</span></button>`
                     : ''
                 }
-                <button type="button" class="btn sm" data-runtime="import" data-package="${esc(pkg.id)}" data-unavailable="${!config.paths.larpExe}" title="Import local verified files">
-                  ${icons.upload}<span>Import</span>
+                <button type="button" class="btn sm" data-runtime="import" data-package="${esc(pkg.id)}" data-unavailable="${!config.paths.larpExe}" title="${esc(t('Import local verified files'))}">
+                  ${icons.upload}<span>${esc(t('Import'))}</span>
                 </button>
-                <button type="button" class="btn sm ghost" data-open-runtime-folder="${esc(pkg.id)}" ${!root ? 'disabled' : ''} title="Open ${esc(runtimeFolderFor(pkg) || 'runtime folder')}">
-                  ${icons.folder}<span>Folder</span>
+                <button type="button" class="btn sm ghost" data-open-runtime-folder="${esc(pkg.id)}" ${!root ? 'disabled' : ''} title="${esc(t('Open {0}', runtimeFolderFor(pkg) || t('runtime folder')))}">
+                  ${icons.folder}<span>${esc(t('Folder'))}</span>
                 </button>
               </div>
               <div class="runtime-progress-slot" id="progress-${esc(pkg.id)}" hidden>
@@ -2465,38 +2465,38 @@ function renderRuntimes(): string {
             </article>`
         })
         .join('')
-    : `<div class="empty-state">${runtimeLoading ? 'Verifying local runtime SHA-256 digests…' : 'Configure vodka.exe first to inspect runtimes.'}</div>`
+    : `<div class="empty-state">${runtimeLoading ? t('Verifying local runtime SHA-256 digests…') : t('Configure vodka.exe first to inspect runtimes.')}</div>`
 
   return `
     <div class="runtimes-stack">
       <section class="runtimes-header-bar">
         <div class="runtimes-summary">
           <div class="runtimes-summary-top">
-            <span class="card-title">Verified Runtimes &amp; MFG-Unlocker</span>
+            <span class="card-title">${esc(t('Verified Runtimes & MFG-Unlocker'))}</span>
             <span class="readiness-pill">
               <span class="dot ${verifiedCount === packages.length && packages.length > 0 ? 'ok' : 'warn'}"></span>
-              <span>${verifiedCount}/${packages.length || 8} Verified</span>
+              <span>${verifiedCount}/${packages.length || 8} ${esc(t('Verified'))}</span>
             </span>
           </div>
           <div class="runtimes-dir">
             <span class="runtimes-dir-text" title="${esc(root || 'Not configured')}">${esc(root || 'Configure vodka.exe to set runtime directory')}</span>
-            ${root ? `<button type="button" class="btn sm icon-only ghost" data-action="copy-runtime-dir" title="Copy runtime folder path" aria-label="Copy runtime folder path">${icons.copy}</button>` : ''}
+            ${root ? `<button type="button" class="btn sm icon-only ghost" data-action="copy-runtime-dir" title="${esc(t('Copy runtime folder path'))}" aria-label="${esc(t('Copy runtime folder path'))}">${icons.copy}</button>` : ''}
           </div>
         </div>
         <div class="runtimes-top-actions">
           <button type="button" class="btn sm" data-action="refresh-runtimes"${runtimeLoading ? ' disabled' : ''}>
-            ${icons.refresh}<span>Recheck</span>
+            ${icons.refresh}<span>${esc(t('Recheck'))}</span>
           </button>
           <button type="button" class="btn sm" data-open-runtime-folder="" ${!root ? 'disabled' : ''}>
-            ${icons.folder}<span>Open Folder</span>
+            ${icons.folder}<span>${esc(t('Open Folder'))}</span>
           </button>
           <button type="button" class="btn primary" data-runtime="all" data-unavailable="${!canInstallAll}">
-            ${icons.download}<span>${missingCount > 0 ? `Install All Missing (${missingCount})` : 'All Runtimes Verified'}</span>
+            ${icons.download}<span>${missingCount > 0 ? t('Install All Missing ({0})', missingCount) : t('All Runtimes Verified')}</span>
           </button>
         </div>
       </section>
 
-      <section class="card" id="runtime-list" aria-label="Runtime packages">
+      <section class="card" id="runtime-list" aria-label="${esc(t('Runtime packages'))}">
         ${listHtml}
       </section>
     </div>`
