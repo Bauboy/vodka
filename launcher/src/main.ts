@@ -657,7 +657,7 @@ function getPageTitleHtml(): string {
   if (process?.active && process.kind === 'play') return 'Playing <b>GTA VI</b>'
   if (process?.active && process.kind === 'shaders') return esc(t('Prepare Shaders'))
   if (!ready) return 'Set up <b>VODKA</b>'
-  return esc(t(t('Ready to play')))
+  return esc(t('Ready to play'))
 }
 
 function getTopbarSubtitle(): string {
@@ -812,7 +812,7 @@ function updateChrome(): void {
     quickLaunch.innerHTML = `${isRunning ? icons.stop : icons.play}<span>${esc(label)}</span>`
     quickLaunch.classList.toggle('is-running', isRunning)
     quickLaunch.disabled = stopping || starting || runtimeBusy || updateInstalling || (!isRunning && !ready)
-    quickLaunch.title = !isRunning && !ready ? 'Finish setup on the Play page first' : ''
+    quickLaunch.title = !isRunning && !ready ? t('Finish setup on the Play page first') : ''
   }
 
   updateHeroButtons()
@@ -1048,23 +1048,23 @@ function renderFirstRunSetup(): string {
           <div class="step-copy">
             <strong>Choose your game folder</strong>
             <small class="${pathStates.gameDir.state === 'error' ? 'bad' : ''}">${esc(
-              step1Done ? config.paths.gameDir : pathStates.gameDir.state === 'error' ? pathStates.gameDir.detail : 'Folder containing game_scarlett_master.exe',
+              step1Done ? config.paths.gameDir : pathStates.gameDir.state === 'error' ? pathStates.gameDir.detail : t('Folder containing game_scarlett_master.exe'),
             )}</small>
           </div>
           <button type="button" class="btn ${step1Done ? 'sm' : 'primary sm'}" data-pick="gameDir">
-            ${icons.folder}<span>${step1Done ? 'Change' : 'Choose Folder'}</span>
+            ${icons.folder}<span>${esc(t(step1Done ? 'Change' : 'Choose Folder'))}</span>
           </button>
         </li>
         <li class="setup-step ${step2Done ? 'done' : step1Done ? 'now' : ''}">
           <span class="step-num">${step2Done ? icons.check : '2'}</span>
           <div class="step-copy">
-            <strong>Locate vodka.exe</strong>
+            <strong>${esc(t('Locate vodka.exe'))}</strong>
             <small class="${pathStates.larpExe.state === 'error' ? 'bad' : ''}">${esc(
-              step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? pathStates.larpExe.detail : 'Found automatically when placed beside the launcher',
+              step2Done ? config.paths.larpExe : pathStates.larpExe.state === 'error' ? pathStates.larpExe.detail : t('Found automatically when placed beside the launcher'),
             )}</small>
           </div>
           <button type="button" class="btn ${step2Done ? 'sm' : step1Done ? 'primary sm' : 'sm'}" data-pick="larpExe">
-            ${icons.folder}<span>${step2Done ? 'Change' : 'Browse'}</span>
+            ${icons.folder}<span>${esc(t(step2Done ? 'Change' : 'Browse'))}</span>
           </button>
         </li>
       </ol>
@@ -1073,7 +1073,7 @@ function renderFirstRunSetup(): string {
           ? `<div class="setup-extra-issue">
               <span class="dot warn"></span>
               <span>${esc(extraIssue)}</span>
-              <button type="button" class="link-btn" data-jump-settings="game">Fix in Game &amp; Paths</button>
+              <button type="button" class="link-btn" data-jump-settings="game">${esc(t('Fix in Game & Paths'))}</button>
             </div>`
           : ''
       }
@@ -1101,19 +1101,19 @@ function renderMfgBannerOnPlay(): string {
             <span class="mfg-inline-sub">${
               enabled
                 ? usingDlssFg
-                  ? 'Active · DLSS Frame Gen unlocked for RTX 20/30/40'
-                  : 'Ready · unlocks DLSS Frame Gen (2×–4×) on RTX 20/30/40'
-                : 'Installed but turned off'
+                  ? t('Active · DLSS Frame Gen unlocked for RTX 20/30/40')
+                  : t('Ready · unlocks DLSS Frame Gen (2×–4×) on RTX 20/30/40')
+                : t('Installed but turned off')
             }</span>
           </span>
         </div>
         <div class="mfg-inline-actions">
           ${
             !usingDlssFg
-              ? `<button type="button" class="btn sm" data-action="apply-best-preset">Enable DLSS FG 2×</button>`
+              ? `<button type="button" class="btn sm" data-action="apply-best-preset">${esc(t('Enable DLSS FG 2×'))}</button>`
               : ''
           }
-          <label class="switch" title="Toggle built-in MFG-Unlocker">
+          <label class="switch" title="${esc(t('Toggle built-in MFG-Unlocker'))}">
             <input type="checkbox" data-option="useMfgUnlocker"${enabled ? ' checked' : ''}>
             <span class="switch-track"></span>
           </label>
@@ -1126,13 +1126,13 @@ function renderMfgBannerOnPlay(): string {
       <div class="mfg-inline-info">
         <span class="dot warn"></span>
         <span>
-          <strong>Unlock Native DLSS Frame Generation</strong>
-          <span class="mfg-inline-sub">Install Streamline + built-in MFG-Unlocker (RTX 20/30/40) — much cleaner than FSR FG.</span>
+          <strong>${esc(t('Unlock Native DLSS Frame Generation'))}</strong>
+          <span class="mfg-inline-sub">${esc(t('Install Streamline + built-in MFG-Unlocker (RTX 20/30/40) — much cleaner than FSR FG.'))}</span>
         </span>
       </div>
       <div class="mfg-inline-actions">
         <button type="button" class="btn sm primary" data-action="install-dlss-fg">
-          ${icons.download}<span>Install &amp; Unlock</span>
+          ${icons.download}<span>${esc(t('Install & Unlock'))}</span>
         </button>
       </div>
     </div>`
@@ -1155,13 +1155,13 @@ function renderXessBannerOnPlay(): string {
       <div class="mfg-inline-info">
         <span class="dot warn"></span>
         <span>
-          <strong>Intel XeSS 3.0.2 Runtime Required</strong>
-          <span class="mfg-inline-sub">Download verified Intel XeSS SR + Frame Gen + XeLL DLLs in one click.</span>
+          <strong>${esc(t('Intel XeSS 3.0.2 Runtime Required'))}</strong>
+          <span class="mfg-inline-sub">${esc(t('Download verified Intel XeSS SR + Frame Gen + XeLL DLLs in one click.'))}</span>
         </span>
       </div>
       <div class="mfg-inline-actions">
         <button type="button" class="btn sm primary" data-runtime="xess" data-unavailable="${unavailable}"${disabled ? ' disabled' : ''}>
-          ${icons.download}<span>Install XeSS</span>
+          ${icons.download}<span>${esc(t('Install XeSS'))}</span>
         </button>
       </div>
     </div>`
@@ -1440,7 +1440,7 @@ function renderLaunchFieldRow(field: LaunchFieldMeta): string {
           <input class="input" id="${id}" data-path="mfgUnlocker" spellcheck="false"
             value="${esc(strVal)}" placeholder="${esc(t('Auto · uses built-in mfg/MFGUnlocker.dll'))}" title="${esc(strVal)}">
           ${strVal ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="mfgUnlocker" title="${esc(t('Clear override'))}" aria-label="${esc(t('Clear override'))}">${icons.close}</button>` : ''}
-          <button type="button" class="btn sm" data-pick="mfgUnlocker">${icons.folder}<span>Browse</span></button>
+          <button type="button" class="btn sm" data-pick="mfgUnlocker">${icons.folder}<span>${esc(t('Browse'))}</span></button>
         </div>
       </div>`
   }
@@ -1554,11 +1554,11 @@ function renderUpscalingCallout(): string {
         <div class="callout-body">
           <span class="callout-icon">${icons.info}</span>
           <p class="callout-text">
-            <strong>Recommended Setup:</strong> Enable <strong>FSR Quality</strong> and <strong>FSR 2× Frame Generation</strong> for smooth 60+ FPS on AMD and Intel GPUs.
+            <strong>${esc(t('Recommended Setup:'))}</strong> ${esc(t('Enable'))} <strong>FSR Quality</strong> ${esc(t('and'))} <strong>FSR 2× Frame Generation</strong> ${esc(t('for smooth 60+ FPS on AMD and Intel GPUs.'))}
           </p>
         </div>
         <div class="callout-actions">
-          <button type="button" class="btn sm primary" data-action="apply-best-preset">Apply FSR 2× Setup</button>
+          <button type="button" class="btn sm primary" data-action="apply-best-preset">${esc(t('Apply FSR 2× Setup'))}</button>
         </div>
       </div>`
   }
@@ -1569,16 +1569,16 @@ function renderUpscalingCallout(): string {
       <div class="callout-body">
         <span class="callout-icon">${icons.spark}</span>
         <p class="callout-text">
-          <strong>Native DLSS Frame Gen (RTX 20/30/40/50):</strong> Built-in <strong>MFG-Unlocker v1.7.3</strong> unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.
+          <strong>${esc(t('Native DLSS Frame Gen (RTX 20/30/40/50):'))}</strong> Built-in <strong>MFG-Unlocker v1.7.3</strong> unlocks NVIDIA Streamline DLSS Frame Generation (2×–4×) + Reflex with far cleaner image quality than FSR Frame Gen.
         </p>
       </div>
       <div class="callout-actions">
         ${
           needsInstall
-            ? `<button type="button" class="btn sm primary" data-action="install-dlss-fg">${icons.download}<span>Install DLSS FG + MFG</span></button>`
+            ? `<button type="button" class="btn sm primary" data-action="install-dlss-fg">${icons.download}<span>${esc(t('Install DLSS FG + MFG'))}</span></button>`
             : ''
         }
-        <button type="button" class="btn sm ${needsInstall ? '' : 'primary'}" data-action="apply-best-preset">Apply Best RTX Setup</button>
+        <button type="button" class="btn sm ${needsInstall ? '' : 'primary'}" data-action="apply-best-preset">${esc(t('Apply Best RTX Setup'))}</button>
       </div>
     </div>`
 }
@@ -1602,7 +1602,7 @@ function renderDlssRuntimeCallouts(): string {
       <div class="callout" role="note">
         <div class="callout-body">
           <span class="callout-icon">${icons.info}</span>
-          <p class="callout-text">Install the <strong>${esc(label)}</strong> runtime to use this setting.</p>
+          <p class="callout-text">${esc(t('Install the {0} runtime to use this setting.', label))}</p>
         </div>
         <div class="callout-actions">
           <button type="button" class="btn sm primary" data-runtime="${esc(id)}" data-unavailable="${unavailable}"${disabled ? ' disabled' : ''}>
@@ -1995,17 +1995,17 @@ function renderKeybindsTab(): string {
     </div>
 
     <div class="adv-section">
-      <h3 class="adv-section-title">DualSense Controller</h3>
+      <h3 class="adv-section-title">${esc(t('DualSense Controller'))}</h3>
       <div class="flat-rows">${dualsenseFields.map(renderFieldByKey).join('')}</div>
     </div>
 
     <div class="adv-section">
-      <h3 class="adv-section-title">Mouse, Aim &amp; Sprint</h3>
+      <h3 class="adv-section-title">${esc(t('Mouse, Aim & Sprint'))}</h3>
       <div class="flat-rows">
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Native 1:1 Mouse Aim</span></div>
-            <p class="setting-desc">Hooks the game camera for raw 1:1 mouse input without stick acceleration.</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Native 1:1 Mouse Aim'))}</span></div>
+            <p class="setting-desc">${esc(t('Hooks the game camera for raw 1:1 mouse input without stick acceleration.'))}</p>
           </div>
           <div class="setting-control-cell">
             <label class="switch">
@@ -2017,8 +2017,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">1:1 Aim Sensitivity</span></div>
-            <p class="setting-desc">Radians per mouse count when Native 1:1 Aim is enabled (default 0.0015).</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('1:1 Aim Sensitivity'))}</span></div>
+            <p class="setting-desc">${esc(t('Radians per mouse count when Native 1:1 Aim is enabled (default 0.0015).'))}</p>
           </div>
           <div class="setting-control-cell">
             <div class="kb-sens-control">
@@ -2032,8 +2032,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Stick Look Sensitivity</span></div>
-            <p class="setting-desc">Fallback right-stick deflection per pixel when Native Aim is off or in weapon wheel (default 0.135).</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Stick Look Sensitivity'))}</span></div>
+            <p class="setting-desc">${esc(t('Fallback right-stick deflection per pixel when Native Aim is off or in weapon wheel (default 0.135).'))}</p>
           </div>
           <div class="setting-control-cell">
             <div class="kb-sens-control">
@@ -2047,8 +2047,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Invert Y-Axis</span></div>
-            <p class="setting-desc">Swaps vertical up and down look direction for 1:1 mouse aim.</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Invert Y-Axis'))}</span></div>
+            <p class="setting-desc">${esc(t('Swaps vertical up and down look direction for 1:1 mouse aim.'))}</p>
           </div>
           <div class="setting-control-cell">
             <label class="switch">
@@ -2060,8 +2060,8 @@ function renderKeybindsTab(): string {
 
         <div class="setting-row">
           <div class="setting-info">
-            <div class="setting-label-row"><span class="setting-label">Menu &amp; Map Mouse Cursor</span></div>
-            <p class="setting-desc">Enables hover selection, left/right click, wheel scroll, and map dragging with the mouse.</p>
+            <div class="setting-label-row"><span class="setting-label">${esc(t('Menu & Map Mouse Cursor'))}</span></div>
+            <p class="setting-desc">${esc(t('Enables hover selection, left/right click, wheel scroll, and map dragging with the mouse.'))}</p>
           </div>
           <div class="setting-control-cell">
             <label class="switch">
@@ -2219,12 +2219,12 @@ function drawSettingsTabContent(): void {
           <div class="setting-row">
             <div class="setting-info">
               <div class="setting-label-row">
-                <span class="setting-label">NVIDIA Driver Shader Profile</span>
+                <span class="setting-label">${esc(t('NVIDIA Driver Shader Profile'))}</span>
               </div>
-              <p class="setting-desc">Applies NVIDIA driver profile tweaks via <code>vodka nvprofile</code> (may ask for admin rights).</p>
+              <p class="setting-desc">${esc(t('Applies NVIDIA driver profile tweaks via vodka nvprofile (may ask for admin rights).'))}</p>
             </div>
             <div class="setting-control-cell">
-              <button type="button" class="btn sm" data-process="profile">${icons.spark}<span>Apply NV Profile</span></button>
+              <button type="button" class="btn sm" data-process="profile">${icons.spark}<span>${esc(t('Apply NV Profile'))}</span></button>
             </div>
           </div>
         </div>
@@ -2281,14 +2281,14 @@ function drawSettingsTabContent(): void {
   if (engineHtml) {
     sections += `
       <div class="adv-section">
-        <h3 class="adv-section-title">Engine &amp; Performance Tuning</h3>
+        <h3 class="adv-section-title">${esc(t('Engine & Performance Tuning'))}</h3>
         <div class="flat-rows">${engineHtml}</div>
       </div>`
   }
   if (overridesHtml) {
     sections += `
       <div class="adv-section">
-        <h3 class="adv-section-title">Overrides &amp; Entitlements</h3>
+        <h3 class="adv-section-title">${esc(t('Overrides & Entitlements'))}</h3>
         <div class="flat-rows">${overridesHtml}</div>
       </div>`
   }
@@ -2298,8 +2298,8 @@ function drawSettingsTabContent(): void {
       <details class="card adv-disclosure" id="advanced-disclosure"${isOpen ? ' open' : ''}>
         <summary>
           <span class="card-head-left">
-            <span class="card-title">Untested Title Graphics</span>
-            <span class="card-subtitle">${untestedCount} raw engine settings · host effect untested</span>
+            <span class="card-title">${esc(t('Untested Title Graphics'))}</span>
+            <span class="card-subtitle">${esc(t('{0} raw engine settings · host effect untested', untestedCount))}</span>
           </span>
           <span class="chevron">${icons.chevron}</span>
         </summary>
@@ -2312,14 +2312,14 @@ function drawSettingsTabContent(): void {
       <div class="search-wrap">
         <span class="search-icon">${icons.search}</span>
         <input type="text" class="input" id="setting-search" value="${esc(search)}"
-          placeholder="Filter advanced &amp; engine settings…" autocomplete="off" spellcheck="false" aria-label="Filter advanced settings">
-        <button type="button" class="search-clear" id="search-clear" data-action="clear-search" aria-label="Clear search"${search ? '' : ' hidden'}>${icons.close}</button>
+          placeholder="${esc(t('Filter advanced & engine settings…'))}" autocomplete="off" spellcheck="false" aria-label="${esc(t('Filter advanced settings'))}">
+        <button type="button" class="search-clear" id="search-clear" data-action="clear-search" aria-label="${esc(t('Clear search'))}"${search ? '' : ' hidden'}>${icons.close}</button>
       </div>
-      <button type="button" class="btn sm ghost" data-action="reload-settings" title="Reload settings.ini from disk">
-        ${icons.refresh}<span>Reload INI</span>
+      <button type="button" class="btn sm ghost" data-action="reload-settings" title="${esc(t('Reload settings.ini from disk'))}">
+        ${icons.refresh}<span>${esc(t('Reload INI'))}</span>
       </button>
     </div>
-    ${sections || `<div class="empty-state">No advanced settings match “${esc(search.trim())}”.</div>`}`
+    ${sections || `<div class="empty-state">${esc(t('No advanced settings match “{0}”.', search.trim()))}</div>`}`
 }
 
 function renderSettings(): string {
@@ -2757,14 +2757,14 @@ function drawPaletteDrawer(): void {
     </div>
     <details class="tokens-disclosure" id="palette-tokens-disclosure"${tokensOpen ? ' open' : ''}>
       <summary>
-        <span>All 14 CSS Tokens</span>
+        <span>${esc(t('All 14 CSS Tokens'))}</span>
         <span class="chevron">${icons.chevron}</span>
       </summary>
       <div class="token-list">${allTokensHtml}</div>
     </details>`
 
   if (resetBtn) {
-    resetBtn.textContent = custom ? 'Reset Overrides' : 'Reset Default'
+    resetBtn.textContent = custom ? t('Reset Overrides') : t('Reset Default')
     resetBtn.disabled = !custom && activePreset === 'ember'
   }
 }
@@ -3576,7 +3576,7 @@ async function runAction(name: string, triggerBtn?: HTMLButtonElement): Promise<
       await navigator.clipboard.writeText(css)
       if (triggerBtn) {
         const prev = triggerBtn.innerHTML
-        triggerBtn.innerHTML = `${icons.check}<span>Copied</span>`
+        triggerBtn.innerHTML = `${icons.check}<span>${esc(t('Copied'))}</span>`
         window.clearTimeout(copyFeedbackTimer)
         copyFeedbackTimer = window.setTimeout(() => {
           triggerBtn.innerHTML = prev
@@ -3738,13 +3738,13 @@ function drawUpdateUi(): void {
     if (updateInstalling) {
       railBtn.innerHTML = `<span class="dot live"></span><span class="rail-update-label">Updating…</span>`
     } else if (updateChecking) {
-      railBtn.innerHTML = `<span class="rail-update-ver">v${esc(version)}</span><span class="rail-update-label">Checking…</span>`
+      railBtn.innerHTML = `<span class="rail-update-ver">v${esc(version)}</span><span class="rail-update-label">${esc(t('Checking…'))}</span>`
     } else if (updateInfo?.updateAvailable) {
-      railBtn.innerHTML = `<span class="dot live"></span><span class="rail-update-label">Update v${esc(updateInfo.latestVersion)}</span>`
-      railBtn.title = `VODKA v${updateInfo.latestVersion} is available — click to install`
+      railBtn.innerHTML = `<span class="dot live"></span><span class="rail-update-label">${esc(t('Update v{0}', updateInfo.latestVersion))}</span>`
+      railBtn.title = t('VODKA v{0} is available — click to install', updateInfo.latestVersion)
     } else {
-      railBtn.innerHTML = `<span class="rail-update-ver">v${esc(version)}</span><span class="rail-update-label">Check updates</span>`
-      railBtn.title = `VODKA v${version} — check for updates (GitHub, mirror git.gtahub.st)`
+      railBtn.innerHTML = `<span class="rail-update-ver">v${esc(version)}</span><span class="rail-update-label">${esc(t('Check updates'))}</span>`
+      railBtn.title = t('VODKA v{0} — check for updates (GitHub, mirror git.gtahub.st)', version)
     }
   }
 
@@ -3784,13 +3784,13 @@ function drawUpdateUi(): void {
     banner.innerHTML = `
       <div class="update-banner-head">
         <div class="update-banner-copy">
-          <strong>VODKA v${esc(updateInfo.latestVersion)} is available</strong>
-          <small>Installed v${esc(updateInfo.currentVersion)}${esc(sizeText)} · Verified with SHA-256 from ${esc(updateInfo.source ?? 'GitHub')}</small>
+          <strong>${esc(t('VODKA v{0} is available', updateInfo.latestVersion))}</strong>
+          <small>${esc(t('Installed v{0}{1} · Verified with SHA-256 from {2}', updateInfo.currentVersion, sizeText, updateInfo.source ?? 'GitHub'))}</small>
         </div>
         <div class="update-banner-actions">
-          <button type="button" class="btn sm ghost" data-action="dismiss-update">Later</button>
+          <button type="button" class="btn sm ghost" data-action="dismiss-update">${esc(t('Later'))}</button>
           <button type="button" class="btn sm primary" data-action="install-update"${busy ? ' disabled' : ''}>
-            <span>Update &amp; Restart</span>
+            <span>${esc(t('Update & Restart'))}</span>
           </button>
         </div>
       </div>`
@@ -4302,8 +4302,8 @@ async function syncWindowMaxState(): Promise<void> {
     const btn = el<HTMLButtonElement>('win-max-btn')
     if (btn) {
       btn.innerHTML = maximized ? icons.winRestore : icons.winMax
-      btn.setAttribute('aria-label', maximized ? 'Restore window' : 'Maximize window')
-      btn.title = maximized ? 'Restore' : 'Maximize'
+      btn.setAttribute('aria-label', maximized ? t('Restore window') : t('Maximize window'))
+      btn.title = maximized ? t('Restore') : t('Maximize')
     }
   } catch {
     // Ignore when running outside Tauri window context
@@ -4367,18 +4367,18 @@ function mountShell(): void {
           </nav>
           <div class="rail-footer">
             <div class="rail-links">
-              <button type="button" class="rail-link fluxer" data-action="open-link" data-link="fluxer" title="Join the VODKA server on Fluxer">
+              <button type="button" class="rail-link fluxer" data-action="open-link" data-link="fluxer" title="${esc(t('Join the VODKA server on Fluxer'))}">
                 <span class="rail-link-icon">${icons.chat}</span>
-                <span class="rail-link-text"><strong>Join Fluxer</strong><small>VODKA community</small></span>
+                <span class="rail-link-text"><strong>${esc(t('Join Fluxer'))}</strong><small>${esc(t('VODKA community'))}</small></span>
               </button>
-              <button type="button" class="rail-link kofi" data-action="open-link" data-link="kofi" title="Support VODKA on Ko-fi">
+              <button type="button" class="rail-link kofi" data-action="open-link" data-link="kofi" title="${esc(t('Support VODKA on Ko-fi'))}">
                 <span class="rail-link-icon">${icons.kofi}</span>
-                <span class="rail-link-text"><strong>Support VODKA</strong><small>Buy me a Ko-fi</small></span>
+                <span class="rail-link-text"><strong>${esc(t('Support VODKA'))}</strong><small>${esc(t('Buy me a Ko-fi'))}</small></span>
               </button>
             </div>
-            <button type="button" class="rail-update-btn" id="rail-update-btn" data-action="check-update" title="Check for updates (GitHub, mirror git.gtahub.st)">
+            <button type="button" class="rail-update-btn" id="rail-update-btn" data-action="check-update" title="${esc(t('Check for updates'))}">
               <span class="rail-update-ver">v0.2.0</span>
-              <span class="rail-update-label">Check updates</span>
+              <span class="rail-update-label">${esc(t('Check updates'))}</span>
             </button>
           </div>
         </aside>
@@ -4399,7 +4399,7 @@ function mountShell(): void {
       </div>
 
       <footer class="actionbar">
-        <button type="button" class="foot-status" data-action="rail-status" title="Show details">
+        <button type="button" class="foot-status" data-action="rail-status" title="${esc(t('Show details'))}">
           <span class="dot" id="rail-status-dot"></span>
           <span class="rail-status-text" id="rail-status-text" aria-live="polite">Initializing…</span>
           <span class="live-chip" id="topbar-live-chip" hidden>
@@ -4408,24 +4408,24 @@ function mountShell(): void {
           </span>
         </button>
         <button type="button" class="btn text" data-process="shaders" title="${esc(t('Translate and cache the game\'s shaders ahead of play'))}">
-          ${icons.shaders}<span>Prepare Shaders</span>
+          ${icons.shaders}<span>${esc(t('Prepare Shaders'))}</span>
         </button>
         <button type="button" class="btn primary btn-launch" id="topbar-launch" data-action="topbar-launch">
-          ${icons.play}<span>Play</span>
+          ${icons.play}<span>${esc(t('Play'))}</span>
         </button>
       </footer>
     </div>
 
     <div class="drawer-backdrop" id="drawer-backdrop"></div>
-    <aside class="palette-drawer" id="palette-drawer" role="dialog" aria-label="Palette Studio" aria-hidden="true">
+    <aside class="palette-drawer" id="palette-drawer" role="dialog" aria-label="${esc(t('Palette Studio'))}" aria-hidden="true">
       <div class="drawer-head">
-        <span class="drawer-head-title">${icons.palette}<span>Palette Studio</span></span>
-        <button type="button" class="btn sm icon-only ghost" data-action="close-palette" aria-label="Close Palette Studio">${icons.close}</button>
+        <span class="drawer-head-title">${icons.palette}<span>${esc(t('Palette Studio'))}</span></span>
+        <button type="button" class="btn sm icon-only ghost" data-action="close-palette" aria-label="${esc(t('Close Palette Studio'))}">${icons.close}</button>
       </div>
       <div class="drawer-body" id="palette-drawer-body"></div>
       <div class="drawer-foot">
-        <button type="button" class="btn sm" id="palette-reset-btn" data-action="palette-reset">Reset</button>
-        <button type="button" class="btn sm primary" data-action="palette-copy">${icons.copy}<span>Copy CSS Tokens</span></button>
+        <button type="button" class="btn sm" id="palette-reset-btn" data-action="palette-reset">${esc(t('Reset'))}</button>
+        <button type="button" class="btn sm primary" data-action="palette-copy">${icons.copy}<span>${esc(t('Copy CSS Tokens'))}</span></button>
       </div>
     </aside>`
 }
