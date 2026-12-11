@@ -252,6 +252,15 @@ function translateUiText(value: string): string {
   if (value === 'Downloaded release archive contained no VODKA files') return 'L’archive téléchargée ne contient aucun fichier VODKA'
   if (value === 'VODKA update is already up to date') return 'VODKA est déjà à jour'
   if ((match = value.match(/^VODKA v(.+) is already up to date$/))) return `VODKA v${match[1]} est déjà à jour`
+  if (value === 'File exceeds the download limit') return 'Le fichier dépasse la limite de téléchargement autorisée'
+  if (value === 'Missing file name') return 'Nom de fichier manquant'
+  if (value === 'Opening the runtime archive') return 'Ouverture de l’archive du composant'
+  if ((match = value.match(/^Finding (.+) in the runtime archive$/))) return `Recherche de ${match[1]} dans l’archive du composant`
+  if ((match = value.match(/^Installing (.+)$/))) return `Installation de ${match[1]}`
+  if ((match = value.match(/^Opening (.+)$/))) return `Ouverture de ${match[1]}`
+  if ((match = value.match(/^(.+) is not a verified file or archive for (.+)$/))) return `${match[1]} n’est pas un fichier ou une archive vérifié(e) pour ${match[2]}`
+  if ((match = value.match(/^SHA-256 mismatch: (.+) does not match a file for (.+)$/))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond à aucun fichier de ${match[2]}`
+  if ((match = value.match(/^SHA-256 mismatch for (.+)\. Expected ([a-f0-9]+), received ([a-f0-9]+)$/i))) return `La somme de contrôle SHA-256 de ${match[1]} ne correspond pas : attendue ${match[2]}, obtenue ${match[3]}`
   if (value === 'Unknown runtime package') return 'Environnement inconnu'
   if (value === 'Choose at least one runtime file') return 'Sélectionnez au moins un fichier d’environnement'
   if (value === 'Release is missing vodka-win64.zip') return 'L’archive vodka-win64.zip est absente de la version publiée'
