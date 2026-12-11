@@ -217,8 +217,11 @@ function translateUiText(value: string): string {
   }
   let match: RegExpMatchArray | null
   if ((match = value.match(/^Reading process output: (.+)$/s))) return `Lecture de la sortie du processus : ${match[1]}`
-  if ((match = value.match(/^Warning: found (\d+) foreign file\(s\) in shader-replace(.*)$/s))) {
-    return `Attention : ${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace${match[2]}`
+  if ((match = value.match(/^Warning: found (\d+) foreign file\(s\) in shader-replace(.*?) — foreign shader packs can cause missing pipelines or a black 3D world\. Open PC Setup -> Remove foreign shaders to clean it\.$/s))) {
+    const marker = match[2].includes('Victory / ReVictory')
+      ? ' (pack de shaders Victory / ReVictory détecté)'
+      : ''
+    return `Attention : ${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace${marker} — les packs de shaders externes peuvent provoquer des pipelines manquants ou un monde 3D noir. Ouvrez Configuration PC → Supprimer les shaders externes pour nettoyer le dossier.`
   }
   if ((match = value.match(/^(.+) stopped on an internal VODKA error( \(0x[0-9a-f]+\))?: (.+)\\. Update VODKA to the latest version; if it still happens, report it on GitHub with your logs \(Console → Open Logs Folder\)\\.$/i))) {
     return `${match[1]} s’est arrêté à la suite d’une erreur interne de VODKA${match[2] ?? ''} : ${match[4]}. Mettez VODKA à jour ; si le problème persiste, signalez-le sur GitHub en joignant vos journaux (Console → Ouvrir le dossier des journaux).`
