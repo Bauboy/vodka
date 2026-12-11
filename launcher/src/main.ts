@@ -1293,7 +1293,7 @@ function renderPlay(): string {
             </div>
             <div class="shader-drawer-right">
               <span class="shader-pct" id="shader-pct">…</span>
-              <button type="button" class="btn sm" id="shader-cancel" data-action="stop-process">Cancel</button>
+              <button type="button" class="btn sm" id="shader-cancel" data-action="stop-process">${esc(t('Cancel'))}</button>
             </div>
           </div>
           <div class="progress-track indeterminate" id="shader-track" role="progressbar" aria-label="Shader preparation progress">
@@ -1427,19 +1427,19 @@ function renderLaunchFieldRow(field: LaunchFieldMeta): string {
         <div class="setting-path-head">
           <div class="setting-info">
             <div class="setting-label-row">
-              <label class="setting-label" for="${id}">${esc(field.label)}</label>
-              <span class="mod-dot" title="Modified from default"></span>
+              <label class="setting-label" for="${id}">${esc(t(field.label))}</label>
+              <span class="mod-dot" title="${esc(t('Modified from default'))}"></span>
             </div>
             <p class="setting-desc">${esc(desc)}</p>
           </div>
           <button type="button" class="btn sm icon-only ghost revert-btn"
             data-revert-kind="option" data-revert-key="${esc(field.key)}"
-            title="Clear ${esc(field.label)}" aria-label="Clear ${esc(field.label)}">${icons.revert}</button>
+            title="${esc(t('Clear {0}', field.label))}" aria-label="${esc(t('Clear {0}', field.label))}">${icons.revert}</button>
         </div>
         <div class="path-input-group">
           <input class="input" id="${id}" data-path="mfgUnlocker" spellcheck="false"
-            value="${esc(strVal)}" placeholder="Auto · uses built-in mfg/MFGUnlocker.dll" title="${esc(strVal)}">
-          ${strVal ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="mfgUnlocker" title="Clear override" aria-label="Clear override">${icons.close}</button>` : ''}
+            value="${esc(strVal)}" placeholder="${esc(t('Auto · uses built-in mfg/MFGUnlocker.dll'))}" title="${esc(strVal)}">
+          ${strVal ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="mfgUnlocker" title="${esc(t('Clear override'))}" aria-label="${esc(t('Clear override'))}">${icons.close}</button>` : ''}
           <button type="button" class="btn sm" data-pick="mfgUnlocker">${icons.folder}<span>Browse</span></button>
         </div>
       </div>`
@@ -1512,7 +1512,7 @@ function renderPathSettingRow(key: keyof Paths): string {
   const stateCls = st.state === 'ok' ? 'ok' : st.state === 'optional' ? '' : 'warn'
   const clearBtn =
     field.optional && val
-      ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="${field.key}" title="Clear ${esc(field.label)}" aria-label="Clear ${esc(field.label)}">${icons.close}</button>`
+      ? `<button type="button" class="btn sm icon-only ghost" data-clear-path="${field.key}" title="${esc(t('Clear {0}', field.label))}" aria-label="${esc(t('Clear {0}', field.label))}">${icons.close}</button>`
       : ''
 
   return `
@@ -1521,15 +1521,15 @@ function renderPathSettingRow(key: keyof Paths): string {
         <div class="setting-info">
           <div class="setting-label-row">
             <span class="dot ${dotCls}" id="path-dot-${field.key}"></span>
-            <label class="setting-label" for="path-${field.key}">${esc(field.label)}</label>
+            <label class="setting-label" for="path-${field.key}">${esc(t(field.label))}</label>
             <span class="path-state-inline ${stateCls}" id="path-state-${field.key}">${esc(st.detail)}</span>
           </div>
-          <p class="setting-desc">${esc(field.help)}</p>
+          <p class="setting-desc">${esc(t(field.help))}</p>
         </div>
       </div>
       <div class="path-input-group">
         <input class="input" id="path-${field.key}" data-path="${field.key}" spellcheck="false"
-          value="${esc(val)}" placeholder="${esc(field.help)}" title="${esc(val)}">
+          value="${esc(val)}" placeholder="${esc(t(field.help))}" title="${esc(val)}">
         ${clearBtn}
         <button type="button" class="btn sm" data-pick="${field.key}">${icons.folder}<span>Browse</span></button>
       </div>
@@ -1917,14 +1917,14 @@ function renderKeybindsTab(): string {
             .map((token, idx) => {
               if (isCapturingHere && capturingBind?.index === idx) {
                 return `<span class="kb-capture-box">
-                  <span class="kb-capture-prompt">Press key / mouse…</span>
-                  <button type="button" class="btn sm ghost" data-kb-bind-esc="1" title="Bind Escape key">Esc</button>
-                  <button type="button" class="btn sm ghost" data-kb-cancel="1">Cancel</button>
+                  <span class="kb-capture-prompt">${esc(t('Press key / mouse…'))}</span>
+                  <button type="button" class="btn sm ghost" data-kb-bind-esc="1" title="${esc(t('Bind Escape key'))}">Esc</button>
+                  <button type="button" class="btn sm ghost" data-kb-cancel="1">${esc(t('Cancel'))}</button>
                 </span>`
               }
               return `<span class="kb-pill">
-                <button type="button" class="kb-pill-key" data-kb-capture="${esc(action.key)}" data-kb-index="${idx}" title="Click to rebind (${esc(token)})">${esc(formatKeyLabel(token))}</button>
-                <button type="button" class="kb-pill-remove" data-kb-remove="${esc(action.key)}" data-kb-index="${idx}" aria-label="Remove ${esc(token)} from ${esc(action.label)}">${icons.close}</button>
+                <button type="button" class="kb-pill-key" data-kb-capture="${esc(action.key)}" data-kb-index="${idx}" title="${esc(t('Click to rebind ({0})', token))}">${esc(formatKeyLabel(token))}</button>
+                <button type="button" class="kb-pill-remove" data-kb-remove="${esc(action.key)}" data-kb-index="${idx}" aria-label="Remove ${esc(token)} from ${esc(t(action.label))}">${icons.close}</button>
               </span>`
             })
             .join('')
@@ -1932,20 +1932,20 @@ function renderKeybindsTab(): string {
           const addCaptureHtml =
             isCapturingHere && capturingBind?.index === null
               ? `<span class="kb-capture-box">
-                  <span class="kb-capture-prompt">Press key / mouse…</span>
-                  <button type="button" class="btn sm ghost" data-kb-bind-esc="1" title="Bind Escape key">Esc</button>
-                  <button type="button" class="btn sm ghost" data-kb-cancel="1">Cancel</button>
+                  <span class="kb-capture-prompt">${esc(t('Press key / mouse…'))}</span>
+                  <button type="button" class="btn sm ghost" data-kb-bind-esc="1" title="${esc(t('Bind Escape key'))}">Esc</button>
+                  <button type="button" class="btn sm ghost" data-kb-cancel="1">${esc(t('Cancel'))}</button>
                 </span>`
-              : `<button type="button" class="kb-add-btn" data-kb-capture="${esc(action.key)}">${bound.length ? '+ Add' : '+ Bind'}</button>`
+              : `<button type="button" class="kb-add-btn" data-kb-capture="${esc(action.key)}">${esc(t(bound.length ? '+ Add' : '+ Bind'))}</button>`
 
           return `
             <div class="setting-row">
               <div class="setting-info">
                 <div class="setting-label-row">
-                  <span class="setting-label">${esc(action.label)}</span>
+                  <span class="setting-label">${esc(t(action.label))}</span>
                   <span class="kb-pad-tag">${esc(action.pad)}</span>
                 </div>
-                <p class="setting-desc">${esc(action.description)}</p>
+                <p class="setting-desc">${esc(t(action.description))}</p>
               </div>
               <div class="setting-control-cell">
                 <div class="kb-pills">${pillsHtml}${addCaptureHtml}</div>
@@ -1959,8 +1959,8 @@ function renderKeybindsTab(): string {
           <details class="card adv-disclosure" id="kb-look-disclosure"${lookKeysOpen ? ' open' : ''}>
             <summary>
               <span class="card-head-left">
-                <span class="card-title">${esc(group.title)}</span>
-                <span class="card-subtitle">Hold Alt + mouse or use I/J/K/L for 360° minigames (hotwiring, lockpicking, fishing)</span>
+                <span class="card-title">${esc(t(group.title))}</span>
+                <span class="card-subtitle">${esc(t('Hold Alt + mouse or use I/J/K/L for 360° minigames (hotwiring, lockpicking, fishing)'))}</span>
               </span>
               <span class="chevron">${icons.chevron}</span>
             </summary>
@@ -1970,7 +1970,7 @@ function renderKeybindsTab(): string {
 
       return `
         <div class="adv-section">
-          <h3 class="adv-section-title">${esc(group.title)}</h3>
+          <h3 class="adv-section-title">${esc(t(group.title))}</h3>
           <div class="flat-rows">${rowsHtml}</div>
         </div>`
     })
