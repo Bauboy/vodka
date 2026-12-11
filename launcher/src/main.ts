@@ -227,8 +227,16 @@ function translateUiText(value: string): string {
     return `${match[1]} s’est arrêté à la suite d’une erreur interne de VODKA${match[2] ?? ''} : ${match[4]}. Mettez VODKA à jour ; si le problème persiste, signalez-le sur GitHub en joignant vos journaux (Console → Ouvrir le dossier des journaux).`
   }
   if ((match = value.match(/^(.+) stopped on an error the game or a graphics component did not handle \(0xE06D7363\)(.*)$/))) {
+    const hints: Record<string, string> = {
+      'The GPU driver reset: run Apply NVIDIA Profile in Settings -> Advanced, use Series S on 8 GB cards, and close browsers and overlays.': 'Le pilote graphique a été réinitialisé : appliquez le profil NVIDIA dans Paramètres → Avancé, utilisez le profil Series S sur les cartes de 8 Go et fermez les navigateurs et les superpositions.',
+      'D3D12 / Agility SDK initialization failed: open Runtimes -> verify Direct3D 12 Agility SDK, set vodka.exe to High Performance NVIDIA GPU in Windows Graphics Settings, and close overlays (RivaTuner/MSI Afterburner).': 'Échec de l’initialisation de D3D12 / Agility SDK : ouvrez Environnements, vérifiez Direct3D 12 Agility SDK, définissez le GPU NVIDIA hautes performances pour vodka.exe dans les paramètres graphiques de Windows et fermez les superpositions (RivaTuner/MSI Afterburner).',
+      'Windows ran out of memory: set your pagefile to System Managed and close other heavy apps.': 'Windows a manqué de mémoire : réglez le fichier de pagination sur « Géré par le système » et fermez les autres applications gourmandes.',
+      'It came from DLSS / Frame Generation: turn off Built-in MFG-Unlocker or Frame Generation and update your NVIDIA driver.': 'L’erreur provient de DLSS / la génération d’images : désactivez MFG-Unlocker intégré ou la génération d’images, puis mettez à jour le pilote NVIDIA.',
+      'Update your GPU driver, try with Frame Generation and Built-in MFG-Unlocker off, and click Play again. If it keeps happening, report it on GitHub with your logs (Console -> Open Logs Folder).': 'Mettez à jour le pilote graphique, essayez de désactiver la génération d’images et MFG-Unlocker intégré, puis cliquez à nouveau sur Jouer. Si le problème persiste, signalez-le sur GitHub en joignant vos journaux (Console → Ouvrir le dossier des journaux).',
+    }
     const suffix = match[2].replace(/^: the game said /, ' : le jeu a indiqué ')
-    return `${match[1]} s’est arrêté à la suite d’une erreur non gérée par le jeu ou un composant graphique (0xE06D7363)${suffix}`
+    const translatedSuffix = suffix.startsWith('. ') ? '. ' + (hints[suffix.slice(2)] ?? suffix.slice(2)) : suffix
+    return `${match[1]} s’est arrêté à la suite d’une erreur non gérée par le jeu ou un composant graphique (0xE06D7363)${translatedSuffix}`
   }
   if ((match = value.match(/^Custom, up to ([\d.,]+) GB\.$/))) return `Personnalisé, jusqu’à ${match[1]} Go.`
   if ((match = value.match(/^System managed, but only ([\d.,]+) GB free on ([A-Z]:) — Windows needs ~20 GB free to grow the pagefile or the game can crash with os error 1455\.$/))) return `Géré par le système, mais il ne reste que ${match[1]} Go sur ${match[2]} : Windows a besoin d’environ 20 Go libres pour agrandir le fichier d’échange, sinon le jeu risque de planter (erreur 1455).`
