@@ -224,7 +224,7 @@ function translateUiText(value: string): string {
     return `Attention : ${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace${marker} — les packs de shaders externes peuvent provoquer des pipelines manquants ou un monde 3D noir. Ouvrez Configuration PC → Supprimer les shaders externes pour nettoyer le dossier.`
   }
   if ((match = value.match(/^(.+) stopped on an internal VODKA error( \(0x[0-9a-f]+\))?: (.+)\. Update VODKA to the latest version; if it still happens, report it on GitHub with your logs \(Console → Open Logs Folder\)\.$/i))) {
-    return `${match[1]} s’est arrêté à la suite d’une erreur interne de VODKA${match[2] ?? ''} : ${match[4]}. Mettez VODKA à jour ; si le problème persiste, signalez-le sur GitHub en joignant vos journaux (Console → Ouvrir le dossier des journaux).`
+    return `${match[1]} s’est arrêté à la suite d’une erreur interne de VODKA${match[2] ?? ''} : ${match[3]}. Mettez VODKA à jour ; si le problème persiste, signalez-le sur GitHub en joignant vos journaux (Console → Ouvrir le dossier des journaux).`
   }
   if ((match = value.match(/^(.+) stopped on an error the game or a graphics component did not handle \(0xE06D7363\)(.*)$/))) {
     const hints: Record<string, string> = {
