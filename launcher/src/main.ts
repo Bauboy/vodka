@@ -254,7 +254,7 @@ function translateUiText(value: string): string {
   if (value === 'shader-replace is already clean.') {
     return "Le dossier shader-replace est déjà propre."
   }
-  if ((match = value.match(/^Removed (\\d+) foreign file\\(s\\) from shader-replace\\. Run Prepare Shaders once if needed\\.$/))) {
+  if ((match = value.match(/^Removed (\d+) foreign file\(s\) from shader-replace\. Run Prepare Shaders once if needed\.$/))) {
     return `${match[1]} fichier(s) externe(s) supprimé(s) de shader-replace. Lancez Préparer les shaders une fois si nécessaire.`
   }
   if ((match = value.match(/^Removing foreign shader file (.+)$/))) {
