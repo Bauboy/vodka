@@ -1591,7 +1591,7 @@ function renderLaunchFieldRow(field: LaunchFieldMeta): string {
               <label class="setting-label" for="${id}">${esc(t(field.label))}</label>
               <span class="mod-dot" title="${esc(t('Modified from default'))}"></span>
             </div>
-            <p class="setting-desc">${esc(desc)}</p>
+            <p class="setting-desc">${esc(t(desc))}</p>
           </div>
           <button type="button" class="btn sm icon-only ghost revert-btn"
             data-revert-kind="option" data-revert-key="${esc(field.key)}"
