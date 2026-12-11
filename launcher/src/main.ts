@@ -218,6 +218,28 @@ function translateUiText(value: string): string {
   let match: RegExpMatchArray | null
   if ((match = value.match(/^Reading process output: (.+)$/s))) return `Lecture de la sortie du processus : ${match[1]}`
   if (value === 'An operation is already running') return 'Une opération est déjà en cours'
+  if (value === 'Choose a console') return 'Sélectionnez une console'
+  if (value === 'Choose a supported resolution') return 'Sélectionnez une résolution prise en charge'
+  if (value === 'Choose a supported DLSS preset') return 'Sélectionnez un préréglage DLSS pris en charge'
+  if (value === 'Choose a supported DLSS INT8 mode') return 'Sélectionnez un mode DLSS INT8 pris en charge'
+  if (value === 'Choose a ray tracing mode') return 'Sélectionnez un mode de lancer de rayons'
+  if (value === 'Choose a supported launcher language') return 'Sélectionnez une langue d’interface prise en charge'
+  if (value === 'Choose a supported game language') return 'Sélectionnez une langue de jeu prise en charge'
+  if (value === 'Mip bias must be a finite number') return 'Le biais de mipmap doit être un nombre fini'
+  if (value === 'Subrender workers must be between 5 and 8') return 'Le nombre de threads de rendu secondaire doit être compris entre 5 et 8'
+  if ((match = value.match(/^(Stream budget|Card budget) must be a positive number of MB$/))) return `${match[1] === 'Stream budget' ? 'Le budget de streaming' : 'Le budget des cartes'} doit être un nombre positif de Mo`
+  if (value === 'DirectStorage cache cap is too large') return 'La limite du cache DirectStorage est trop élevée'
+  if (value === 'Unknown theme') return 'Thème inconnu'
+  if ((match = value.match(/^Invalid theme color (.+)$/))) return `Couleur de thème invalide : ${match[1]}`
+  if ((match = value.match(/^Select the folder containing (.+)$/))) return `Sélectionnez le dossier contenant ${match[1]}`
+  if ((match = value.match(/^Select an existing \\.([a-z]+) file$/i))) return `Sélectionnez un fichier .${match[1]} existant`
+  if (value === 'Key binding cannot be empty') return 'Une touche de raccourci ne peut pas être vide'
+  if ((match = value.match(/^Invalid hex virtual key code: (.+)$/))) return `Code de touche virtuelle hexadécimal invalide : ${match[1]}`
+  if ((match = value.match(/^Virtual key code must be between (.+)$/))) return `Le code de touche virtuelle doit être compris entre ${match[1]}`
+  if ((match = value.match(/^Unsupported key binding: (.+)$/))) return `Raccourci clavier non pris en charge : ${match[1]}`
+  if ((match = value.match(/^bindings\\.ini line (\\d+): expected Key = Value$/))) return `bindings.ini, ligne ${match[1]} : format attendu « Key = Value »`
+  if ((match = value.match(/^bindings\\.ini line (\\d+): (.+)$/))) return `bindings.ini, ligne ${match[1]} : ${match[2].replace(/^invalid /, 'valeur invalide pour ')}`
+  if ((match = value.match(/^Unknown keybind action '(.+)'$/))) return `Action de raccourci inconnue : « ${match[1]} »`
   if ((match = value.match(/^Removing foreign shader file (.+)$/))) return `Suppression du fichier de shaders externe ${match[1]}`
   if ((match = value.match(/^Found (\d+) foreign file\(s\) in shader-replace \(Victory \/ ReVictory.*$/))) return `${match[1]} fichier(s) externe(s) trouvé(s) dans shader-replace (pack de shaders Victory / ReVictory détecté). Les packs de shaders externes utilisent une structure différente et provoquent des pipelines manquants ou un monde 3D noir.`
   if ((match = value.match(/^Found (\d+) unrecognized file\(s\) in shader-replace \((\d+) foreign \.dxil\).*$/))) return `${match[1]} fichier(s) non reconnu(s) trouvé(s) dans shader-replace (dont ${match[2]} fichier(s) .dxil externe(s)). Mélanger des packs de shaders provenant d’autres forks (Victory, LarpCity, etc.) provoque des pipelines manquants ou un monde 3D noir.`
